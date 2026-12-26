@@ -1,0 +1,61 @@
+name: Test and package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the test suite
+        run: python -m unittest discover -v
+      - name: Build and check the ZIP
+        run: |
+          python tools/package_skill.py
+          cd dist
+          sha256sum --check SHA256SUMS
+      - name: Run the installed demo from both project layouts
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          import zipfile
+          from pathlib import Path
+
+          archive, = Path("dist").glob("thai-portfolio-review-v*.zip")
+          for client in (".agents", ".claude"):
+              with tempfile.TemporaryDirectory(prefix="พอร์ต ตัวอย่าง ") as workspace:
+                  target = Path(workspace) / client / "skills"
+                  with zipfile.ZipFile(archive) as package:
+                      package.extractall(target)
+                  skill = target / "thai-portfolio-review"
+                  assert (skill / "SKILL.md").is_file()
+                  raw = subprocess.check_output(
+                      [sys.executable, "-B", str(skill / "scripts/review.py"), "demo", "--json"],
+                      cwd=workspace,
+                  )
+                  data = json.loads(raw)
+                  assert data["mode"] == "synthetic"
+                  assert data["closing"] == "104650.00"
+                  assert data["after_flows"] == "-350.00"
+                  print(f"PASS {client}/skills")
+          PY

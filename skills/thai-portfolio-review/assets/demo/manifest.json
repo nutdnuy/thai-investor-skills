@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "mode": "synthetic",
+  "base_currency": "THB",
+  "timezone": "Asia/Bangkok",
+  "period": [
+    "2026-11-30T23:00:00+07:00",
+    "2026-12-15T23:00:00+07:00"
+  ],
+  "accounts": [
+    "local",
+    "foreign"
+  ],
+  "positions_source": "positions.csv",
+  "flows_source": "flows.csv",
+  "prices": {
+    "source": "synthetic",
+    "as_of": "each row as_of"
+  },
+  "fx": {
+    "source": "synthetic",
+    "as_of": "each row as_of",
+    "quote": "THB per one unit of row currency"
+  },
+  "coverage": {
+    "holdings": "complete",
+    "external_cashflows": "complete",
+    "inter_account_transfers": "none",
+    "trades": "none",
+    "dividends": "none",
+    "corporate_actions": "none",
+    "taxes": "none",
+    "fees": "none",
+    "liabilities": "none",
+    "other_activity": "none"
+  },
+  "method": "price_then_fx_constant_units"
+}
