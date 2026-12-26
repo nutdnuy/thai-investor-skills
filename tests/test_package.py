@@ -20,12 +20,16 @@ FILES = (
     "references/report.md",
     "references/privacy.md",
     "references/recovery.md",
+    "references/webull.md",
     "scripts/review.py",
     "scripts/review_core/__init__.py",
     "scripts/review_core/csv_input.py",
     "scripts/review_core/valuation.py",
     "scripts/review_core/reconcile.py",
     "scripts/review_core/render.py",
+    "scripts/review_core/webull_bridge.py",
+    "scripts/review_core/webull_cloud.py",
+    "scripts/review_core/webull_th.py",
 )
 
 
@@ -56,7 +60,7 @@ class PackageTests(unittest.TestCase):
             path.write_bytes(b"private")
         archive = build(self.root)
         self.assertTrue(archive.is_file(), "Missing release ZIP")
-        self.assertEqual(archive.name, f"{SLUG}-v0.1.0.zip")
+        self.assertEqual(archive.name, f"{SLUG}-v0.2.0.zip")
         with zipfile.ZipFile(archive) as packed:
             self.assertEqual(
                 sorted(packed.namelist()),
@@ -82,6 +86,16 @@ class PackageTests(unittest.TestCase):
         (self.source / "assets/demo/flows.csv").unlink()
         with self.assertRaises(ValueError):
             build(self.root)
+
+    def test_missing_webull_module_or_guide_blocks_packaging(self):
+        for item in FILES:
+            if "webull" not in item:
+                continue
+            path = self.source / item
+            path.unlink()
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, item):
+                build(self.root)
+            path.write_text("Example\n", encoding="utf-8")
 
     def test_directory_symlink_cannot_pull_in_another_tree(self):
         actual = self.source / "assets"

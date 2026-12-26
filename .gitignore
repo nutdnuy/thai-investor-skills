@@ -16,3 +16,9 @@ dist/
 *.jsonl
 manifest.json
 !skills/thai-portfolio-review/assets/demo/manifest.json
+
+# Keep local portfolio summaries and credentials out of releases
+webull-*.md
+profiles.json
+*.pem
+*.key

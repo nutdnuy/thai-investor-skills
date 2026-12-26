@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
-<title>ตรวจยอดพอร์ตเป็นบาท · Thai Portfolio Review v0.1.0</title>
+<title>สรุปพอร์ต Webull Thailand และไฟล์ CSV · Thai Portfolio Review v0.2.0</title>
 <style>
 /* Embedded font notices. The site code license does not apply to these fonts.
 Copyright 2019 The Anuphan Project Authors (https://github.com/cadsondemak/Anuphan)
@@ -267,19 +267,28 @@ code{font:var(--qc-type-data);overflow-wrap:anywhere}
 .clients button[aria-pressed]{font:var(--qc-type-ui-strong);padding:8px 16px}
 #verify{padding-top:8px}
 #demoTitle{font:var(--qc-type-lead);margin-top:24px}
+.related{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}
+.related button{line-height:1.5}
+.guide-label{font:var(--qc-type-ui-sm);line-height:1.6;margin-top:24px}
+.example-command{display:block;margin-top:8px;padding:12px 16px;background:var(--qc-surface-subtle);border-radius:8px;color:var(--qc-lagoon-900);overflow-wrap:anywhere}
+.install-path,.example-command{user-select:all;line-height:1.6}
+.login-command{word-break:keep-all;hyphens:none}
+.conversion{margin-top:16px;padding:16px;background:var(--qc-lagoon-900);border-radius:8px}
+.conversion p{margin-top:8px}
 @media(max-width:959px){section{grid-template-columns:1fr}main,footer{max-width:680px}main{padding-top:32px}article,aside{padding:32px}article{justify-content:start}}
 @media(max-width:599px){main,footer{width:calc(100% - 48px)}main{padding-top:24px}article,aside{padding:24px 20px}.actions{flex-direction:column}.actions button,.actions a.primary{width:100%;text-align:center}footer{padding-top:16px}.amount{font-size:var(--qc-font-size-36)}.unit{font:var(--qc-type-label)}.head{font:var(--qc-type-ui-sm);margin-bottom:16px}th{font:var(--qc-type-ui-sm)}td{font:var(--qc-type-data)}.rates{gap:8px}button[aria-pressed]{min-width:60px;padding:8px 8px}}
-@media(max-width:480px){h1,#blockedTitle{font:var(--qc-type-h2);line-height:1.3}}
-@media(max-width:359px){article,aside{padding:20px 16px}h1,#blockedTitle{font:var(--qc-type-h3);line-height:1.32}.amount{font-size:var(--qc-font-size-32)}}
+@media(max-width:480px){.install-name{font:var(--qc-type-h2);line-height:1.32} .related{gap:8px 16px} .example-command{padding:12px 8px}
+h1,#blockedTitle{font:var(--qc-type-h2);line-height:1.3}}
+@media(max-width:359px){.install-name{font:var(--qc-type-h3);line-height:1.32}article,aside{padding:20px 16px}h1,#blockedTitle{font:var(--qc-type-h3);line-height:1.32}.amount{font-size:var(--qc-font-size-32)}}
 @media(forced-colors:active){button{border:2px solid ButtonText}button[aria-pressed=true]{border:3px double Highlight}button:focus-visible{outline-color:Highlight}}
 </style>
 </head>
 <body>
 <a href="#main" class="skip">ข้ามไปยังตัวอย่าง</a>
 <main id="main">
-<noscript><h1>พอร์ตเพิ่ม 4,650 บาท แต่เงินลงทุนลดลง 350 บาท</h1><p>ข้อมูลจำลอง 30 พ.ย.–15 ธ.ค. 2026 ยอดเพิ่มจาก 100,000 เป็น 104,650 บาท หลังหักเงินฝาก 5,000 บาท ผลราคาหุ้น +1,750 บาท และผลค่าเงิน −2,100 บาท รวม −350 บาท ไม่มีรายการอื่น เปิด JavaScript เพื่อทดลองเปลี่ยนค่าเงิน</p><p><a href="https://github.com/nutdnuy/thai-investor-skills">อ่านวิธีติดตั้งบน GitHub</a></p></noscript>
+<noscript><h1>ทดลองสรุปพอร์ต Webull Thailand</h1><p>สมมติว่ามีเงินสด 500 ดอลลาร์ หุ้น 1,500 ดอลลาร์ และ ETF 1,000 ดอลลาร์ รวม 3,000 ดอลลาร์ เทียบเท่า 105,000 บาทที่อัตราสมมติ 35 บาทต่อดอลลาร์ เปิด JavaScript เพื่อทดลองใช้โดยไม่ต้องใส่ข้อมูลจริง</p><h2>ตัวอย่างเทียบยอดจาก CSV</h2><p>ข้อมูลจำลอง 30 พ.ย.–15 ธ.ค. 2026 ยอดเพิ่มจาก 100,000 เป็น 104,650 บาท หลังหักเงินฝาก 5,000 บาท ผลราคาหุ้น +1,750 บาท และผลค่าเงิน −2,100 บาท รวม −350 บาท ไม่มีรายการอื่น เปิด JavaScript เพื่อทดลองเปลี่ยนค่าเงิน</p><p><a href="https://github.com/nutdnuy/thai-investor-skills">อ่านวิธีติดตั้งบน GitHub</a> · <a href="https://github.com/nutdnuy/thai-investor-skills/blob/main/WEBULL.md">ดูวิธีเชื่อมต่อ Webull</a></p></noscript>
 </main>
-<footer><span>v0.1.0 · ตัวอย่างออฟไลน์ · ข้อมูลสมมติ</span><span>เพื่อการศึกษาและวิจัย ไม่ใช่คำแนะนำการลงทุน</span></footer>
+<footer><span>v0.2.0 · ตัวอย่างออฟไลน์ · ข้อมูลสมมติ</span><span>เพื่อการศึกษาและวิจัย ไม่ใช่คำแนะนำการลงทุน</span></footer>
 <div id="live" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 <script>
 const main=document.querySelector('main');
@@ -299,17 +308,46 @@ function table(title,rows,last){
  const row=(pair)=>`<tr><th scope="row">${pair[0]}</th><td>${pair[1]}</td></tr>`;
  return `<table><caption>${title} · บาท</caption><tbody>${rows.map(row).join('')}</tbody><tfoot>${row(last)}</tfoot></table>`;
 }
+let activeClient = 'codex';
+const repo='https://github.com/nutdnuy/thai-investor-skills';
+function appName(){return activeClient==='claude'?'Claude Code':'Codex'}
+function agentCommand(action){
+ const prefix=activeClient==='claude'?'/':'$';
+ return `${prefix}thai-portfolio-review webull ${action}`;
+}
+function clients(){
+ return `<div class="clients" role="group" aria-label="เลือกแอปที่จะใช้">
+ <button id="codex" aria-pressed="${activeClient==='codex'}">Codex</button>
+ <button id="claude" aria-pressed="${activeClient==='claude'}">Claude Code</button></div>`;
+}
+function changeClient(client){
+ const installing=!!document.getElementById('download');
+ const isCloud=!!document.getElementById('cloudStop');
+ activeClient=client;
+ if(installing)install();else if(isCloud)cloud();else broker();
+ document.getElementById(client).focus({preventScroll:true});
+ document.getElementById('live').textContent='เลือกวิธีใช้สำหรับ '+appName();
+}
+function sampleAccount(){
+ return `<div class="head">พอร์ตสมมติ · บัญชีเงินสด</div>
+ <h2 class="amount">3,000.00 <span class="unit">USD</span></h2>
+ <table><caption>มูลค่าตามข้อมูลตัวอย่าง หน่วยดอลลาร์สหรัฐฯ</caption><tbody>
+ <tr><th scope="row">เงินสด</th><td>500.00</td></tr>
+ <tr><th scope="row">หุ้น US-DEMO</th><td>1,500.00</td></tr>
+ <tr><th scope="row">กองทุน SAMPLE-ETF</th><td>1,000.00</td></tr></tbody>
+ <tfoot><tr><th scope="row">รวม USD</th><td>3,000.00</td></tr></tfoot></table>
+ <p class="aside-note">หุ้น 10 หน่วย × 150.00 ดอลลาร์<br>ETF 5 หน่วย × 200.00 ดอลลาร์</p>`;
+}
 function start(){
- frame(`<div class="head">Thai Portfolio Review · v0.1.0</div><h1>ยอดเพิ่ม 4,650 บาท<br>กำไรจริงเท่าไร</h1>
- <p>ลองแยกเงินฝากออกจากผลของราคาหุ้นและค่าเงินในพอร์ตสมมติสองบัญชี แล้วนำวิธีนี้ไปใช้กับไฟล์ของคุณผ่าน Codex หรือ Claude Code</p>
- <div class="prompt">“เพิ่งเติมเงินไป 5,000 บาท ช่วยดูหน่อยว่าที่เหลือเปลี่ยนเพราะอะไร”</div>
- ${actions(btn('demo','ลองพอร์ตตัวอย่าง'),btn('install','ติดตั้ง Skill','secondary'))}
- ${btn('csv','ดูวิธีเตรียมไฟล์ CSV','link')}
- <small>เดโมนี้คำนวณในเบราว์เซอร์ ไม่ส่งข้อมูลและไม่ใช้ API Key</small>`,
- `<div class="head">มูลค่าพอร์ตปลายงวด</div><span class="amount">104,650 <span class="unit">บาท</span></span>
- <h2>เพิ่มขึ้น 4,650 บาท</h2>
- ${table('สินทรัพย์ ณ 15 ธ.ค. 2026',[['หุ้นไทยสมมติ','50,000'],['หุ้นสหรัฐฯ สมมติ','34,650'],['เงินสด','20,000']],['รวมสองบัญชี','104,650'])}
- <p class="aside-note">ต้นงวด 30 พ.ย. 2026 มีเงินรวม 100,000 บาท<br>เงินฝาก 5,000 บาทเข้าวันที่ 10 ธ.ค. 2026</p>`,true)
+ frame(`<div class="head">Thai Portfolio Review · v0.2.0</div>
+ <h1>ดูพอร์ต Webull<br>จากแชตที่ใช้อยู่</h1>
+ <p>ใช้ Codex หรือ Claude Code สรุปเงินสด หุ้น และ ETF จากบัญชี Webull Thailand แยกยอดดอลลาร์และบาท</p>
+ <div class="prompt">Cloud MCP รุ่นเบต้า · ให้สิทธิ์ผ่านหน้า Webull โดยไม่ต้องสร้าง API Key หรือติดตั้ง Webull CLI</div>
+ ${actions(btn('cloud','ดูวิธีใช้ Cloud MCP'),btn('install','ติดตั้ง Skill','secondary'))}
+ <div class="related">${btn('broker','ลองพอร์ตสมมติ','link')}${btn('demo','เทียบสองวัน','link')}${btn('csv','ดูแม่แบบ CSV','link')}</div>
+ <small>เดโมนี้ใช้ข้อมูลสมมติในเบราว์เซอร์ ไม่รับรหัสลับและไม่เรียก API</small>`,
+ sampleAccount()+
+ `<p class="aside-note">ยอดจากข้อมูลจำลอง ไม่มีราคาตลาดหรือข้อมูลจากบัญชีจริง</p>`,true)
 }
 function report(rate=33){
  const price=10*(105-100)*35,fx=10*105*(rate-35),net=price+fx,change=5000+net,ending=100000+change;
@@ -357,7 +395,7 @@ function csv(){
  <p class="code">flows.csv</p><p>วันเวลา ชื่อแทนบัญชี รหัสรายการ ประเภท จำนวนเงิน และสกุลเงิน</p>
  <p class="aside-note">ถ้าไม่ต้องการส่งยอดเข้าแชต ให้สร้างรายงานในเครื่องด้วย CLI นอก Agent</p>
  <a id="templates" href="https://github.com/nutdnuy/thai-investor-skills/tree/main/skills/thai-portfolio-review/assets/demo" class="doc">ดูแม่แบบ CSV บน GitHub</a>
- <button id="broker" class="link doc">ดูตัวอย่างสิทธิ์โบรกเกอร์ในอนาคต</button>`)
+ <button id="broker" class="link doc">ลองดูพอร์ต Webull สมมติ</button>`)
 }
 function counter(){
  frame(`<div class="head">ทดสอบคำอธิบายของ Agent</div>
@@ -397,59 +435,186 @@ function incomplete(){
  ${table('ยอดรวมสองบัญชี',[['30 พ.ย. 2026','100,000'],['15 ธ.ค. 2026','104,650'],['ผลต่าง','+4,650']],['เงินฝากสุทธิ','–'])}
  <p class="aside-note">เครื่องหมายขีดหมายถึงยังไม่มีข้อมูล ยอดเงินฝากจะเป็นศูนย์ได้เมื่อยืนยันว่าไม่มีรายการ</p>`)
 }
-function install(client='codex'){
- const selected=client==='claude'?'Claude Code':'Codex';
- const dir=client==='claude'?'.claude/skills/':'.agents/skills/';
- const command=client==='claude'?'/thai-portfolio-review demo':'$thai-portfolio-review demo';
- const switching=!!document.querySelector('#codex');
- frame(`<div class="head">Thai Portfolio Review · v0.1.0</div>
+function install(){
+ const dir=activeClient==='claude'?'.claude/skills/':'.agents/skills/';
+ frame(`<div class="head">Thai Portfolio Review · v0.2.0</div>
  <h1 class="install-name">ติดตั้ง Skill ในเครื่อง</h1>
- <p>เตรียม Python 3.11 ขึ้นไปบนคอมพิวเตอร์ แล้วเลือกแอปที่จะใช้กับพอร์ตตัวอย่าง</p>
- <div class="clients" role="group" aria-label="เลือกแอปที่ต้องการติดตั้ง">
- <button id="codex" aria-pressed="${client==='codex'}">Codex</button>
- <button id="claude" aria-pressed="${client==='claude'}">Claude Code</button>
- </div>
- ${actions('<a id="download" class="primary" href="https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.1.0/thai-portfolio-review-v0.1.0.zip">ดาวน์โหลด Skill (ZIP)</a>')}
- <a id="verify" class="doc" href="https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.1.0">ตรวจ SHA256SUMS บน GitHub</a>
- <small>ตัวอย่างในเบราว์เซอร์ใช้ได้ออฟไลน์ การดาวน์โหลดและเปิด GitHub ต้องใช้อินเทอร์เน็ต</small>`,
- `<div class="head">วิธีติดตั้งสำหรับ ${selected}</div>
+ <p>เตรียม Python 3.11 ขึ้นไปบนคอมพิวเตอร์ แล้วเลือกแอปที่จะใช้ เปิดพอร์ตสมมติได้ทันทีหลังติดตั้ง Skill</p>
+ ${clients()}
+ ${actions(`<a id="download" class="primary" href="${repo}/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip">ดาวน์โหลด Skill (ZIP)</a>`)}
+ <a id="verify" class="doc" href="${repo}/releases/tag/v0.2.0">ตรวจ SHA256SUMS บน GitHub</a>
+ <small>ดาวน์โหลดผ่านอินเทอร์เน็ต ตรวจไฟล์ก่อนแตก ZIP หากเคยติดตั้ง ให้ลองในโฟลเดอร์ใหม่เพื่อเก็บรุ่นเดิมไว้</small>`,
+ `<div class="head">วิธีติดตั้งสำหรับ ${appName()}</div>
  <h2>ลองกับข้อมูลสมมติก่อน</h2>
  <ol class="install-list">
  <li>สร้างโฟลเดอร์งานใหม่ แตก ZIP แล้ววางทั้งโฟลเดอร์ <code>thai-portfolio-review</code> ไว้ใต้ <code>${dir}</code> ในโฟลเดอร์งาน สร้างโฟลเดอร์ที่ขาดได้เลย</li>
  <li>ตรวจว่าไฟล์อยู่ตรงนี้และไม่มีโฟลเดอร์ชื่อซ้ำซ้อนกัน
  <code class="install-path">${dir}thai-portfolio-review/SKILL.md</code></li>
- <li>เปิดโฟลเดอร์งานใน ${selected} เริ่มแชตใหม่แล้วพิมพ์
- <code class="install-path">${command}</code></li>
+ <li>เปิดโฟลเดอร์งานใน ${appName()} เริ่มแชตใหม่แล้วพิมพ์
+ <code class="install-path">${agentCommand('demo')}</code></li>
  </ol>
- <p class="aside-note">เมื่อสคริปต์ทำงาน คุณควรเห็นยอดปลายงวด 104,650 บาท และผลหลังหักเงินฝาก −350 บาท จากนั้นค่อยลองไฟล์ที่ลบข้อมูลส่วนตัวแล้ว</p>
- <button id="csv" class="link doc">ดูวิธีเตรียมไฟล์ CSV</button>`);
- if(switching){
-  document.getElementById(client).focus({preventScroll:true});
-  document.getElementById('live').textContent='เลือกวิธีติดตั้งสำหรับ '+selected;
- }
+ <p class="aside-note">สคริปต์ควรแสดงยอดสมมติ 3,000.00 USD โดยไม่ต้องล็อกอินหรือติดตั้ง Webull CLI</p>
+ <div class="related">${btn('cloud','ดูวิธีใช้ Cloud MCP เบต้า','link doc')}${btn('broker','ดูพอร์ตสมมติ','link doc')}</div>`)
 }
-
 function broker(){
- frame(`<div class="head">สถานการณ์สมมติ · v0.1.0 ยังไม่เชื่อมบัญชี</div><h1>ก่อนต่อ Webull<br>อ่านข้อมูลอะไรบ้าง</h1>
- <p>จำลองการอ่านยอดเงินและสินทรัพย์จากบัญชีไทยหนึ่งบัญชี ณ เวลาปัจจุบัน ใช้ดูสัดส่วนในวันเดียว</p>
- <p>ผลรวมที่จะนำไปอธิบายในแชตอาจผ่านผู้ให้บริการ AI โดยไม่ควรส่งชื่อ เลขบัญชี หรือรหัสลับ</p>
- ${actions(btn('badAccess','จำลองการตรวจสิทธิ์'),btn('offline','ใช้พอร์ตตัวอย่าง','link'))}
- <small>ปุ่มนี้ใช้ข้อมูลสมมติ ไม่มีการเปิดหน้าล็อกอินหรือเรียก API</small>`,
- `<div class="head">Webull Thailand · ตัวอย่าง</div><h2>สิทธิ์ที่จำเป็นสำหรับงานนี้</h2>
- <ul><li>ตรวจบัญชีที่เลือกและภูมิภาคไทย</li><li>อ่านยอดเงินสดและรายการถือครอง</li><li>ใช้งานครั้งเดียว แล้วปิดการเชื่อมต่อ</li></ul>
- <p class="aside-note">ถ้าเครื่องมือที่เห็นยังส่งคำสั่ง เปลี่ยนรายการติดตาม หรือแก้ข้อมูลได้ Agent ต้องหยุดก่อนอ่านพอร์ต</p>`)
+ frame(`<div class="head">Webull Thailand · ข้อมูลสมมติ</div>
+ <h1 class="install-name">เริ่มจากยอดแยกสกุลเงิน</h1>
+ <p>Skill แสดงยอด USD และ THB แยกกัน ในตัวอย่างนี้มีเฉพาะดอลลาร์ หากต้องการคิดเป็นบาท ให้ระบุอัตราบาทต่อดอลลาร์เอง</p>
+ ${clients()}
+ <p class="guide-label">ลองพิมพ์ใน ${appName()} หลังติดตั้ง Skill</p>
+ <code class="example-command">${agentCommand('demo')}</code>
+ ${actions(btn('cloud','ดูวิธีใช้ Cloud MCP'),btn('install','ติดตั้ง Skill','secondary'))}
+ <small>ใช้ข้อมูลสมมติในแพ็กเกจได้โดยไม่ต้องเปิดบัญชีหรือขอ API Key</small>`,
+ sampleAccount()+
+ `<div id="conversion"><p class="aside-note">ยังไม่ได้แปลงเป็นเงินบาท</p>
+ <button class="link doc" id="toThb">ลองใช้อัตรา 35.00 บาทต่อดอลลาร์</button></div>`)
 }
-function blocked(){
- frame(`<div class="head">ผลตรวจจำลอง</div><h1 id="blockedTitle">หยุดก่อนอ่านบัญชี<br>พบสิทธิ์ซื้อขายเกินที่ขอ</h1>
- <p>การเชื่อมต่อนี้ยังมีเครื่องมือส่งคำสั่งซื้อขาย ให้เลือกใช้ไฟล์แทน หรือตั้งค่าช่องทางอ่านอย่างเดียวแล้วตรวจใหม่</p>
- ${actions(btn('offline','ใช้พอร์ตตัวอย่าง'),btn('csv','ดูวิธีใช้ไฟล์','secondary'))}`,
- `<div class="head">ขอบเขตการเข้าถึง</div><h2>ยังไม่มีข้อมูลพอร์ตถูกอ่าน</h2>
- <p>พบเครื่องมือเพิ่มเติมในชุดจำลอง</p><p class="code">place_stock_order</p>
- <p class="aside-note">ตรวจรายชื่อเครื่องมือที่เปิดใช้งานเท่านั้น ไม่เรียกใช้เครื่องมือที่พบ ไม่มีการส่งคำสั่งหรือจัดเก็บข้อมูล</p>`)
+function convertDemo(toBaht){
+ const box=document.getElementById('conversion');
+ box.innerHTML=toBaht?
+ `<div class="conversion"><h2>105,000.00 บาท</h2>
+ <p>3,000.00 USD × 35.00 บาทต่อดอลลาร์</p>
+ <p class="aside-note">อัตราสมมติสำหรับคำนวณยอดเทียบเท่า อย่าบวกยอดนี้ซ้ำกับยอดดอลลาร์</p></div>
+ <button class="link doc" id="toUsd">กลับไปดูยอดแยกสกุลเงิน</button>`:
+ `<p class="aside-note">ยังไม่ได้แปลงเป็นเงินบาท</p>
+ <button class="link doc" id="toThb">ลองใช้อัตรา 35.00 บาทต่อดอลลาร์</button>`;
+ document.getElementById(toBaht?'toUsd':'toThb').focus();
+ document.getElementById('live').textContent=toBaht?'เทียบเท่า 105,000.00 บาทตามอัตราสมมติ':'ยอดแยกสกุลเงิน 3,000.00 USD';
 }
-const handlers={home:()=>{start();document.querySelector('h1').focus();scrollTo(0,0)},demo:()=>report(),install:()=>install(),codex:()=>install("codex"),claude:()=>install("claude"),broker,csv,manual,counter,incomplete,restore:()=>report(),badAccess:blocked,offline:()=>report(),math:toggleProof,rate33:()=>report(33),rate34:()=>report(34),rate35:()=>report(35)};
-main.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&Object.hasOwn(handlers,b.id))handlers[b.id]()});
-start();
+function cloud(){
+ frame(`<div class="head">Webull Cloud MCP · รุ่นเบต้า</div>
+ <h1 class="install-name">อ่านพอร์ตหนึ่งครั้ง<br>โดยไม่ใช้ API Key</h1>
+ <p>ติดตั้ง Skill ก่อน แล้วเลือกแอปที่จะใช้ ถ้ายินยอมให้ส่งสรุปพอร์ตจริงเข้าแชต ให้พิมพ์คำสั่งนี้ในแอปที่เลือก</p>
+ ${clients()}
+ <p class="guide-label">คำสั่งสำหรับ ${appName()} · ใช้กับบัญชีจริง</p>
+ <code class="example-command">${agentCommand('cloud')} อนุญาตอ่านพอร์ตหนึ่งครั้งและแสดงสรุปในแชต</code>
+ <p>ผู้ให้บริการ AI อาจได้รับยอดสรุป ห้ามส่งรหัสผ่าน คีย์ โทเคน หรือลิงก์ callback เข้าแชต</p>
+ ${actions(btn('install','ติดตั้ง Skill'),btn('setup','ดูทางเลือก Webull CLI','link'))}
+ <small>หน้านี้สาธิตขั้นตอนเท่านั้น ยังไม่ได้ทดสอบการอนุญาตบัญชีจริง</small>`,
+ `<div class="head">หลังเรียก Skill ในแชต</div>
+ <h2>ยืนยันสิทธิ์ที่ Webull</h2>
+ <ol class="install-list">
+ <li>ตรวจว่าเบราว์เซอร์เปิดหน้าอย่างเป็นทางการของ Webull ก่อนเข้าสู่ระบบ</li>
+ <li>เลือกบัญชีเงินสด Webull Thailand เพียงหนึ่งบัญชี กำหนดเป็น <b>Non-Trading</b> และตรวจขอบเขตที่ขอ <code>account:read</code> ถ้าสิทธิ์ไม่ตรงให้ยกเลิก</li>
+ <li>ยืนยันภายใน 5 นาที แล้วกลับไปดูสรุปแยก USD และ THB ในแชต หากหมดเวลาให้เริ่มคำขอใหม่</li>
+ </ol>
+ <p class="aside-note">Skill ขออ่านครั้งเดียว ระยะเวลา 5 นาทีใช้สำหรับรอยืนยัน ไม่ใช่เวลาหมดอายุสิทธิ์ที่ Webull กำหนด</p>
+ <a class="doc" href="${repo}/blob/main/WEBULL.md">อ่านคู่มือและข้อจำกัดของรุ่นเบต้า</a>
+ <div class="related">${btn('simulate','ดูสรุปสมมติ','link doc')}${btn('cloudStop','ลองยกเลิก','link doc')}</div>`)
+}
+function cloudStop(){
+ frame(`<div class="head">Cloud MCP · การยกเลิกจำลอง</div>
+ <h1 class="install-name">ไม่มีการอ่านพอร์ต</h1>
+ <p>ถ้าบัญชีหรือสิทธิ์ไม่ตรง ให้ยกเลิกในหน้า Webull อย่าส่งลิงก์ที่ได้รับกลับมาในแชต</p>
+ ${actions(btn('broker','ลองพอร์ตสมมติ'),btn('cloud','กลับไปดูขั้นตอน','link'))}`,
+ `<div class="head">ทางเลือกที่ไม่ต้องล็อกอิน</div>
+ <h2>ใช้ไฟล์ CSV ของคุณ</h2>
+ <p>เลือกเฉพาะไฟล์ที่ต้องการตรวจ ลบชื่อและเลขบัญชีออกจากสำเนาก่อนใช้งาน</p>
+ ${btn('csv','ดูตัวอย่างไฟล์','link doc')}`)
+}
+function setup(){
+ frame(`<div class="head">ขั้นที่ 1 จาก 3 · วิธีใช้กับบัญชีจริง</div>
+ <h1 class="install-name">เตรียม Webull CLI</h1>
+ <p>หากมีบัญชี Webull Thailand และได้รับสิทธิ์ OpenAPI แล้ว ให้ติดตั้ง Webull CLI ทางการรุ่น 1.1.0 แยกจาก Skill</p>
+ <p class="guide-label">ตำแหน่งไฟล์ที่ใช้ในตัวอย่าง</p>
+ <code class="example-command">~/.local/bin/webull</code>
+ <p>ตรวจว่า <code>webull</code> ใน PATH ชี้ไปยังไฟล์นี้ก่อนล็อกอิน</p>
+ <div class="related"><a class="doc" id="guide" href="${repo}/blob/main/WEBULL.md">อ่านคู่มือติดตั้ง</a>
+ <a class="doc" href="https://developer.webull.co.th/apis/docs/ai-friendly-resources/cli/">ดูเอกสาร Webull CLI</a></div>
+ ${actions(btn('status','จำลองการตรวจสถานะ'),btn('install','ติดตั้ง Skill','link'))}
+ <small>ปุ่มบนเว็บนี้แสดงตัวอย่างเท่านั้น ไม่มีการรันคำสั่งหรือติดต่อ Webull</small>`,
+ `<div class="head">ทำเองใน Terminal แยกจากแชต</div>
+ <h2>ตรวจบัญชีเดิมก่อนล็อกอิน</h2>
+ <p>ตัวเชื่อมของ Skill นี้อ่านข้อมูลอย่างเดียว แต่ Webull CLI เองส่งคำสั่งซื้อขายได้ตามสิทธิ์ การล็อกอินใหม่อาจแทนที่บัญชีเดิม</p>
+ <p>หากยังไม่ได้เข้าสู่ระบบที่ต้องการ ให้รันคำสั่งนี้ครั้งเดียวใน Terminal ของคุณสำหรับระบบจริงในไทย</p>
+ <code class="install-path login-command">webull auth login --method credentials --region th --env prod</code>
+ <p class="aside-note">ป้อน App Key และ App Secret เมื่อโปรแกรมถามเท่านั้น หากมีคำขอยืนยันให้ตรวจในแอป Webull ห้ามวางข้อมูลลับในแชตหรือพิมพ์ต่อท้ายคำสั่ง</p>
+ <p class="aside-note">ถ้าเข้าบัญชีที่ต้องการไว้แล้ว ให้ตรวจสถานะก่อนเริ่มล็อกอินใหม่</p>`)
+}
+function statusDemo(){
+ frame(`<div class="head">ขั้นที่ 2 จาก 3 · การตรวจสถานะจำลอง</div>
+ <h1 class="install-name">ตรวจว่าใช้บัญชีไทย</h1>
+ <p>หลังตั้งค่า Webull CLI แล้ว ให้เปิดโฟลเดอร์ที่ติดตั้ง Skill และพิมพ์คำสั่งนี้ใน ${appName()}</p>
+ <code class="example-command">${agentCommand('status')}</code>
+ <p>ตรวจว่าตรงกับภูมิภาคไทยและระบบจริงก่อนขอให้ Agent อ่านพอร์ต</p>
+ ${actions(btn('permission','ดูขั้นตอนขอสิทธิ์'),btn('wrongRegion','ลองกรณีภูมิภาคผิด','link'))}
+ <small>หน้านี้ไม่ได้ตรวจการตั้งค่าในเครื่องของคุณ</small>`,
+ `<div class="head">ตัวอย่างสถานะ · ข้อมูลสมมติ</div>
+ <h2>พร้อมตรวจสิทธิ์</h2>
+ <table><caption>ค่าตัวอย่างสำหรับ Webull Thailand</caption><tbody>
+ <tr><th scope="row">เวอร์ชัน CLI</th><td>1.1.0</td></tr>
+ <tr><th scope="row">ภูมิภาค</th><td>th</td></tr>
+ <tr><th scope="row">ระบบ</th><td>prod</td></tr></tbody></table>
+ <p class="aside-note">การตรวจสถานะยังไม่ใช่การให้สิทธิ์อ่านพอร์ต ถ้าเจอบัญชีที่ไม่รู้จัก ให้หยุดและตรวจการตั้งค่าเอง</p>
+ ${btn('setup','กลับไปดูขั้นตอนล็อกอิน','link doc')}`)
+}
+function permission(){
+ frame(`<div class="head">ขั้นที่ 3 จาก 3 · การขอสิทธิ์จำลอง</div>
+ <h1 class="install-name">เลือกบัญชีและขอบเขต</h1>
+ <p>เลือกบัญชีเงินสดเพียงหนึ่งบัญชี ถ้ามีหลายบัญชี ให้เลือกผ่านรหัสแทนที่ Skill แสดง ไม่ต้องส่งเลขบัญชีจริง</p>
+ <p>ตัวเชื่อมอ่านยอดเงินสดและมูลค่าสินทรัพย์เพื่อสรุปแยก USD และ THB ผลสรุปในแชตอาจถูกส่งให้ผู้ให้บริการ AI</p>
+ ${actions(btn('simulate','ดูสรุปสมมติ'),btn('decline','หยุดตรงนี้','secondary'))}
+ <small>ปุ่มบนหน้านี้ไม่ให้สิทธิ์อ่านบัญชีจริง</small>`,
+ `<div class="head">ตัวอย่างคำสั่งใน ${appName()}</div>
+ <h2>ใช้เฉพาะเมื่อยินยอม</h2>
+ <p>การพิมพ์คำสั่งนี้ใน Agent ที่ตั้งค่าแล้วจะขออ่านพอร์ตจริงและส่งผลสรุปเข้าแชต</p>
+ <code class="install-path">${agentCommand('live')} อนุญาตให้อ่านพอร์ตหนึ่งครั้งและแสดงสรุปในแชต</code>
+ <p class="aside-note">ถ้าต้องการเก็บยอดไว้ในเครื่อง ให้ใช้สคริปต์จาก Terminal นอก Agent ตามคู่มือ โดยไม่ส่งคำสั่งด้านบนเข้าแชต</p>
+ <a class="doc" href="${repo}/blob/main/WEBULL.md">ดูวิธีใช้ผ่าน Terminal</a>`)
+}
+function wrongRegion(){
+ frame(`<div class="head">ผลตรวจจำลอง</div>
+ <h1 class="install-name">หยุดก่อนอ่านบัญชี</h1>
+ <p>ภูมิภาคในตัวอย่างคือ <code>us</code> แต่บัญชี Webull Thailand ต้องใช้ <code>th</code> สำหรับระบบจริง <code>prod</code></p>
+ <p>ตรวจการตั้งค่าใน Terminal การเข้าสู่ระบบใหม่อาจแทนที่บัญชีเดิม</p>
+ ${actions(btn('status','กลับไปตรวจสถานะ'),btn('setup','ดูวิธีตั้งค่า','link'))}`,
+ `<div class="head">กรณีตัวอย่าง · ข้อมูลสมมติ</div>
+ <h2>ไม่มีการอ่านพอร์ต</h2>
+ <p>ระหว่างนี้ใช้พอร์ตสมมติหรือไฟล์ CSV แทนได้ ทั้งสองวิธีไม่ต้องล็อกอิน Webull</p>
+ ${btn('broker','ลองพอร์ตสมมติ','link doc')}`)
+}
+function decline(){
+ frame(`<div class="head">สิ้นสุดการจำลอง</div>
+ <h1 class="install-name">ไม่มีการอ่านบัญชี</h1>
+ <p>หน้าทดลองไม่รับข้อมูลส่วนตัวและไม่เปลี่ยนการตั้งค่าหรือสิทธิ์เดิมของ Webull CLI หากต้องการดูอีกครั้ง ให้กลับไปที่ขั้นตอนขอสิทธิ์</p>
+ ${actions(btn('broker','ลองพอร์ตสมมติ'),btn('permission','กลับไปดูขอบเขต','link'))}`,
+ `<div class="head">อีกทางเลือกหนึ่ง</div><h2>ตรวจยอดจากไฟล์ CSV</h2>
+ <p>ใช้สำเนาที่ลบชื่อและเลขบัญชีออกแล้ว เลือกเฉพาะข้อมูลที่จำเป็นสำหรับคำถามของคุณ</p>
+ ${btn('csv','ดูตัวอย่างไฟล์','link doc')}`)
+}
+function simulate(){
+ frame(`<div class="head">ตัวอย่างผลสรุป · ข้อมูลสมมติ</div>
+ <h1 class="install-name">เงินสดและสินทรัพย์รวม 3,000.00 USD</h1>
+ <p>ยอดนี้สรุปเฉพาะบัญชีเงินสดตัวอย่างหนึ่งบัญชี ใช้มูลค่าที่ถืออยู่ ไม่มีการบวกวงเงินซื้อซ้ำกับเงินสด</p>
+ <p>หากอยากได้ยอดเทียบเท่าเงินบาท ระบุอัตรา USD/THB ที่ต้องการใช้พร้อมวันที่อ้างอิง</p>
+ ${actions(btn('install','ติดตั้ง Skill'),btn('broker','ลองแปลงเป็นบาท','link'))}
+ <small>ตัวเลขทั้งหมดมาจากข้อมูลสมมติในหน้านี้ ไม่มีการเรียก Webull หรืออ่านยอดบัญชีจริง</small>`,
+ `<div class="head">ตัวอย่างรายงานโดยย่อ</div>
+ <h2>สรุปแยกตามสกุลเงิน</h2>
+ <table><caption>บัญชีเงินสดตัวอย่าง · มูลค่าตามสกุลเดิม</caption><tbody>
+ <tr><th scope="row">USD</th><td>3,000.00</td></tr>
+ <tr><th scope="row">THB</th><td>–</td></tr></tbody></table>
+ <p class="aside-note">เครื่องหมายขีดหมายถึงไม่มีข้อมูลยอดเงินบาทในตัวอย่าง ระบบไม่เติมศูนย์หรือเลือกอัตราแลกเปลี่ยนเอง</p>
+ <p class="aside-note">ยอดวันเดียวบอกมูลค่าที่ถืออยู่ ยังใช้สรุปกำไรของช่วงเวลาไม่ได้</p>`)
+}
+const handlers={
+ home:()=>{start();document.querySelector('h1').focus();scrollTo(0,0)},
+ demo:()=>report(),install,broker,csv,manual,counter,incomplete,
+ restore:()=>report(),math:toggleProof,rate33:()=>report(33),rate34:()=>report(34),rate35:()=>report(35),
+ codex:()=>changeClient('codex'),claude:()=>changeClient('claude'),
+ toThb:()=>convertDemo(true),toUsd:()=>convertDemo(false),
+ cloud,cloudStop,setup,status:statusDemo,permission,wrongRegion,simulate,decline
+};
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&Object.hasOwn(handlers,b.id))handlers[b.id]();
+});
+const routes={'#cloud':cloud,'#cli':setup,'#webull':broker,'#install':install,'#csv':csv,'#demo':()=>report()};
+function openPage(){
+ if(Object.hasOwn(routes,location.hash))routes[location.hash]();else start();
+}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#main')openPage()});
+openPage();
 </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ import re
 from zipfile import ZipFile, ZipInfo
 
 NAME = "thai-portfolio-review"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 # Named files only. Extra portfolios, local notes and Python caches stay private.
 MEMBERS = (
@@ -19,12 +19,16 @@ MEMBERS = (
     "references/privacy.md",
     "references/recovery.md",
     "references/report.md",
+    "references/webull.md",
     "scripts/review.py",
     "scripts/review_core/__init__.py",
     "scripts/review_core/csv_input.py",
     "scripts/review_core/valuation.py",
     "scripts/review_core/reconcile.py",
     "scripts/review_core/render.py",
+    "scripts/review_core/webull_bridge.py",
+    "scripts/review_core/webull_cloud.py",
+    "scripts/review_core/webull_th.py",
 )
 
 

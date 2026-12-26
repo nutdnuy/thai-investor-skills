@@ -31,7 +31,7 @@ jobs:
           python tools/package_skill.py
           cd dist
           sha256sum --check SHA256SUMS
-      - name: Run the installed demo from both project layouts
+      - name: Check installed version and offline demos in both project layouts
         run: |
           python - <<'PY'
           import json
@@ -41,7 +41,8 @@ jobs:
           import zipfile
           from pathlib import Path
 
-          archive, = Path("dist").glob("thai-portfolio-review-v*.zip")
+          version = "0.2.0"
+          archive = Path("dist") / f"thai-portfolio-review-v{version}.zip"
           for client in (".agents", ".claude"):
               with tempfile.TemporaryDirectory(prefix="พอร์ต ตัวอย่าง ") as workspace:
                   target = Path(workspace) / client / "skills"
@@ -49,13 +50,23 @@ jobs:
                       package.extractall(target)
                   skill = target / "thai-portfolio-review"
                   assert (skill / "SKILL.md").is_file()
-                  raw = subprocess.check_output(
-                      [sys.executable, "-B", str(skill / "scripts/review.py"), "demo", "--json"],
-                      cwd=workspace,
-                  )
-                  data = json.loads(raw)
+                  def run(*args):
+                      return json.loads(subprocess.check_output(
+                          [sys.executable, "-B", str(skill / "scripts/review.py"), *args, "--json"],
+                          cwd=workspace, env={"HOME": workspace}, timeout=15,
+                      ))
+
+                  doctor = run("doctor")
+                  assert doctor["status"] == "ready"
+                  assert doctor["version"] == version
+                  data = run("demo")
                   assert data["mode"] == "synthetic"
                   assert data["closing"] == "104650.00"
                   assert data["after_flows"] == "-350.00"
+                  webull = run("webull", "demo")
+                  assert webull["mode"] == "webull_demo"
+                  assert webull["status"] == "complete"
+                  scenario = run("webull", "demo", "--usd-thb", "35")
+                  assert scenario["total"] == "105000.00"
                   print(f"PASS {client}/skills")
           PY

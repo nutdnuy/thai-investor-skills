@@ -1,5 +1,14 @@
 # Changes
 
+## 0.2.0
+
+- Added a separate offline `webull demo` for a synthetic 3,000 USD portfolio. An optional `--usd-thb 35` scenario gives 105,000 THB. The original cash-flow demo remains available as `demo`.
+- Added two optional [Webull Thailand snapshot routes](WEBULL.md) for one cash account. Cloud MCP beta requests `account:read` via browser OAuth with PKCE and requires Non-Trading access. The wrapper keeps no persistent Cloud tokens. The local route requires the official Webull CLI v1.1.0 with a Thailand production profile.
+- Restricted broker operations to account listing, balance and positions. Each account request needs `--confirm-read`. The vendor CLI itself can trade. Real-account reads remain unverified. See [testing scope](TESTING.md) and [security](SECURITY.md).
+- Added local CLI readiness checks, account aliases, per-currency cash and allocation summaries, optional position details and checks against broker-reported values. A combined THB total requires a user-supplied rate when converting USD.
+- Added `--check-only` to suppress financial details after reading a snapshot and `--local-report` for a new private Markdown file. These options are mutually exclusive.
+- Updated the [interactive guide](https://nutdnuy.github.io/thai-investor-skills/), [Thai README](README.md), [English README](README.en.md), packaged skill and automated checks for both demos.
+
 ## 0.1.0
 
 - One portable skill for Codex and Claude Code, with Thai and English prompts.

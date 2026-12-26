@@ -32,7 +32,54 @@ def number(value):
     return f"{sign}{abs(int(whole)):,}.{fraction}"
 
 
+def _webull_report(result):
+    if result.get("check_only"):
+        return encode(result)
+    mode = "ข้อมูลสมมติ" if result["mode"] == "webull_demo" else "ข้อมูลจาก Webull"
+    lines = [f"# Webull Thailand · {mode}", ""]
+    if result["received_at"]:
+        lines.append(f"ดึงข้อมูลเมื่อ {result['received_at']} เวลาไทย ราคาที่ได้รับอาจมีความล่าช้า")
+    if result["status"] == "partial":
+        lines += ["ยังสรุปยอดไม่ได้ ตรวจสอบข้อมูลและขอบเขตบัญชี", *result["warnings"]]
+        if result.get("broker_values"):
+            lines.append(
+                "มูลค่าหลักทรัพย์ตามราคาที่ได้รับต่างจากยอดของโบรกเกอร์ แสดงเฉพาะยอดที่โบรกเกอร์รายงานแยกสกุล"
+            )
+            for currency, book in result["broker_values"].items():
+                lines.append(
+                    f"- {currency} เงินสด {number(book['cash'])} หลักทรัพย์ {number(book['securities'])} ส่วนต่างราคาคำนวณลบยอดโบรกเกอร์ {number(book['price_difference'])}"
+                )
+        return "\n".join(lines)
+    for currency, book in result["native"].items():
+        lines += [
+            "",
+            f"## {currency} · รวม {number(book['total'])}",
+            f"- เงินสด {number(book['cash'])} {currency}",
+            f"- หลักทรัพย์ {number(book['securities'])} {currency} จำนวน {book['positions']} รายการ",
+        ]
+        if book["cash_pct"] is not None:
+            lines.append(
+                f"- สัดส่วนในสกุลนี้ เงินสด {book['cash_pct']}% หลักทรัพย์ {book['securities_pct']}%"
+            )
+        if book["largest_position_pct"] is not None:
+            lines.append(f"- หลักทรัพย์ที่มีน้ำหนักสูงสุด {book['largest_position_pct']}%")
+    for row in result.get("instruments", []):
+        lines.append(
+            f"- {row['symbol']} · {row['quantity']} × {row['last_price']} = {number(row['value'])} {row['currency']}"
+        )
+    if result["total"] is not None:
+        lines += ["", f"รวมเป็นเงินบาท {number(result['total'])} บาท"]
+        if result["usd_thb"]:
+            lines.append(f"ใช้อัตราที่ผู้ใช้ระบุ {result['usd_thb']} บาทต่อ USD")
+    else:
+        lines.append("ยังไม่รวมเป็นบาท เพราะยังไม่ได้ระบุอัตราบาทต่อดอลลาร์")
+    lines += ["", "ภาพพอร์ต ณ จุดเวลาเดียว ใช้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"]
+    return "\n".join(lines)
+
+
 def report(result):
+    if result.get("mode") in ("webull_live", "webull_cloud", "webull_demo"):
+        return _webull_report(result)
     if "base_currency" not in result:
         return encode(result)
     label = {"synthetic": "ตัวอย่างสมมติ", "scenario": "จำลองจากตัวอย่าง", "file": "ตามไฟล์ที่เลือก"}[

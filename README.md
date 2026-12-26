@@ -1,127 +1,152 @@
 # Thai Investor Skills
 
-**พอร์ตเพิ่ม 4,650 บาท แต่เราเพิ่งเติมเงิน 5,000 บาท สรุปแล้วพอร์ตเป็นยังไง?**
+**ดูพอร์ต Webull Thailand ใน Codex และ Claude Code โดยไม่ต้องส่งออก CSV**
 
-ใช้ `thai-portfolio-review` กับ Codex หรือ Claude Code เพื่อตรวจยอดหุ้นไทย หุ้นสหรัฐฯ และเงินสดจากไฟล์ CSV คิดเป็นเงินบาท แยกเงินฝากถอนออก และดูผลของค่าเงินเมื่อมีข้อมูลเพียงพอ ตัวคำนวณใช้ Python ในเครื่อง ไม่ต้องมี API Key ของโบรกเกอร์
+`thai-portfolio-review` แยกเงินสดกับหุ้นและ ETF สหรัฐฯ คำนวณสัดส่วนรายสกุลเงิน และบอกว่าหลักทรัพย์ตัวใหญ่ที่สุดมีน้ำหนักเท่าไร ใช้กับบัญชีเงินสดครั้งละหนึ่งบัญชี ตัวเชื่อมนี้ไม่มีคำสั่งซื้อขายหรือแก้ไขบัญชี
 
-**[ลองตัวอย่างในเบราว์เซอร์](https://nutdnuy.github.io/thai-investor-skills/)** · **[ดาวน์โหลด Skill v0.1.0](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.1.0/thai-portfolio-review-v0.1.0.zip)** · [English](README.en.md)
+**[ลองตัวอย่าง 3,000 USD](https://nutdnuy.github.io/thai-investor-skills/#webull)** · [ดาวน์โหลด v0.2.0](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip) · [วิธีเชื่อม Webull](WEBULL.md) · [English](README.en.md)
 
-## ลองก่อนติดตั้ง
+## อยากเริ่มตรงไหน
 
-หน้า demo ใช้ข้อมูลสมมติสองบัญชี เปลี่ยนอัตราดอลลาร์ได้ และมีตัวอย่างกรณีข้อมูลขาด เปิด [docs/index.html](docs/index.html) ที่ดาวน์โหลดลงเครื่องได้ด้วย ไม่มีช่องรับข้อมูลพอร์ตส่วนตัว
-
-| ข้อมูลสมมติ 30 พ.ย.–15 ธ.ค. 2026 | บาท |
-|---|---:|
-| มูลค่าต้นงวด | 100,000 |
-| มูลค่าปลายงวด | 104,650 |
-| มูลค่าที่เพิ่มขึ้น | +4,650 |
-| เงินฝากจากภายนอก | +5,000 |
-| **ผลหลังหักเงินฝาก** | **−350** |
-
-หุ้นตัวอย่างมีราคาสูงขึ้น 5% คิดเป็น +1,750 บาทเมื่อใช้อัตราต้นงวด แต่ดอลลาร์ลดจาก 35 เป็น 33 บาท กระทบมูลค่า −2,100 บาท คิดผลราคาก่อนค่าเงิน โดยถือหุ้นตลอดและไม่มีต้นทุนหรือกิจกรรมอื่นนอกจากเงินฝาก ตัวเลขเป็นจำนวนบาทของงวดนี้
-
-## ติดตั้งเฉพาะโปรเจกต์
-
-เตรียม Python 3.11 ขึ้นไปกับ Codex หรือ Claude Code ที่รันสคริปต์ในเครื่องได้ ตัวคำนวณใช้ standard library ทั้งหมด
-
-1. ดาวน์โหลด [ZIP ของ Skill](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.1.0/thai-portfolio-review-v0.1.0.zip) และ [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.1.0/SHA256SUMS) จาก Release เดียวกัน ตรวจ checksum ก่อนใช้งาน เลือกไฟล์ที่มีชื่อ `thai-portfolio-review`
-2. เปิดโฟลเดอร์ทำงานใหม่ แตก ZIP ลงในโฟลเดอร์ปลายทางของแอปที่เลือก ไฟล์ ZIP มีโฟลเดอร์ `thai-portfolio-review` อยู่แล้ว อย่าซ้อนชื่อซ้ำ
-3. เปิดแอปที่โฟลเดอร์ทำงานนั้น เริ่มแชตใหม่ แล้วพิมพ์คำสั่งในตารางลงในแชต
-
-| แอป | แตก ZIP ลงใน | สั่งในแชต |
+| สิ่งที่อยากทำ | เลือกทางนี้ | ต้องเตรียม |
 |---|---|---|
-| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `$thai-portfolio-review demo` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `/thai-portfolio-review demo` |
+| ทดลองก่อนติดตั้ง | [ตัวอย่างบนเว็บ](https://nutdnuy.github.io/thai-investor-skills/) | เบราว์เซอร์ ข้อมูลสมมติทั้งหมด |
+| ดูว่า Agent คำนวณถูกไหม | `webull demo` | Skill กับ Python 3.11 ขึ้นไป |
+| ยืนยันบัญชีกับ Webull โดยไม่กรอก App Key | `webull cloud` รุ่นทดลอง | เบราว์เซอร์ในเครื่องที่รัน Agent และสิทธิ์ Non-Trading |
+| ใช้บัญชี Webull OpenAPI ที่ตั้งค่าแล้ว | `webull live` | Webull CLI ทางการ v1.1.0 กับโปรไฟล์ไทย |
+| เทียบต้นงวดและปลายงวด หักเงินเติม | [วิเคราะห์ไฟล์เดิม](#csv) | ยอดถือครองสองวันและประวัติเงินเข้าออก |
+
+**ก่อนเชื่อมบัญชีจริง** ผลลัพธ์ที่ Agent อ่านอาจส่งไปยังผู้ให้บริการโมเดล หากต้องการให้ข้อมูลอยู่ในเครื่อง ให้ใช้ [โหมดรายงานส่วนตัว](#private) ใน Terminal นอกแชต หน้าเว็บตัวอย่างไม่รับคีย์ ไฟล์พอร์ต หรือข้อมูลล็อกอิน
+
+**สถานะ v0.2.0** ทดสอบตัวอย่างใน Codex และ Claude Code แล้ว การเรียกรายการบัญชี ยอดเงิน และรายการถือครองผ่าน API ของ Webull ผ่านบนระบบทดสอบไทย ส่วนการอ่านพอร์ตจริงยังอยู่ระหว่างตรวจสอบ ดู [ผลการทดสอบ](TESTING.md) ก่อนใช้งาน
+
+## 1. ติดตั้งในโฟลเดอร์ทำงานใหม่
+
+ดาวน์โหลด [ไฟล์ Skill ZIP](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip) และ [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/SHA256SUMS) จาก [Release เดียวกัน](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.0) ตรวจ checksum แล้วแตกทั้งโฟลเดอร์ลงในตำแหน่งของแอป เปิดโปรเจกต์นั้นและเริ่มแชตใหม่
+
+| แอป | โฟลเดอร์ปลายทาง | พิมพ์ในแชต |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `$thai-portfolio-review webull demo` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `/thai-portfolio-review webull demo` |
 
 <details>
 <summary>ติดตั้งด้วย Terminal บน macOS หรือ Linux</summary>
 
-วาง ZIP กับ SHA256SUMS ในโฟลเดอร์ทำงานใหม่ เปิด Terminal ที่นั่น แล้วเลือกทำเฉพาะชุดของแอปที่ใช้ ตรวจว่าผล checksum ขึ้น OK ก่อนแตกไฟล์ บน Linux ใช้ `sha256sum -c SHA256SUMS` ได้
+วางสองไฟล์ในโฟลเดอร์ทำงานใหม่ ตรวจว่าได้ผล OK ก่อนแตกไฟล์ บน Linux ใช้ `sha256sum -c SHA256SUMS` ได้
 
 ```sh
 shasum -a 256 -c SHA256SUMS
 ```
 
-**Codex**
+สำหรับ Codex
 
 ```sh
 mkdir -p .agents/skills
-unzip -n thai-portfolio-review-v0.1.0.zip -d .agents/skills
+unzip -n thai-portfolio-review-v0.2.0.zip -d .agents/skills
 python3 .agents/skills/thai-portfolio-review/scripts/review.py doctor --json
 ```
 
-**Claude Code**
+สำหรับ Claude Code
 
 ```sh
 mkdir -p .claude/skills
-unzip -n thai-portfolio-review-v0.1.0.zip -d .claude/skills
+unzip -n thai-portfolio-review-v0.2.0.zip -d .claude/skills
 python3 .claude/skills/thai-portfolio-review/scripts/review.py doctor --json
 ```
 
-ถ้า `python3` บน Mac เป็นรุ่นเก่า ให้ลอง `python3.11` หรือ `/opt/homebrew/bin/python3` ตรวจผล `ready` พร้อมเวอร์ชัน Python ก่อนเปิด demo
+ถ้า `python3` เป็นรุ่นเก่า ลอง `python3.11` หรือ `/opt/homebrew/bin/python3` บน Mac รอให้เห็น `ready` และเวอร์ชัน `0.2.0` ก่อนเปิดแชต คำสั่ง doctor ตรวจเฉพาะแพ็กเกจ
 
 </details>
 
 <details>
-<summary>วิธีติดตั้งบน Windows ด้วย PowerShell</summary>
-
-ตรวจว่าค่า SHA256 ตรงกับบรรทัดใน SHA256SUMS ก่อนแตกไฟล์
+<summary>วิธีติดตั้งด้วย PowerShell บน Windows</summary>
 
 ```powershell
-Get-FileHash .\thai-portfolio-review-v0.1.0.zip -Algorithm SHA256
+Get-FileHash .\thai-portfolio-review-v0.2.0.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
-เลือก `.agents\skills` สำหรับ Codex หรือ `.claude\skills` สำหรับ Claude Code ตัวอย่างนี้ใช้ Codex
+ถ้าตรงกันให้แตกไฟล์ ตัวอย่างนี้ใช้ Codex เปลี่ยน `.agents` เป็น `.claude` สำหรับ Claude Code
 
 ```powershell
-Expand-Archive -LiteralPath .\thai-portfolio-review-v0.1.0.zip -DestinationPath .agents\skills
+Expand-Archive -LiteralPath .\thai-portfolio-review-v0.2.0.zip -DestinationPath .agents\skills
 py -3.11 .agents\skills\thai-portfolio-review\scripts\review.py doctor --json
 ```
 
-ยังไม่ได้ทดสอบการติดตั้งบน Windows จริง
+ยังไม่ได้ทดสอบการติดตั้งบนเครื่อง Windows จริง
 
 </details>
 
-**รู้ว่าติดตั้งสำเร็จ** เมื่อเห็นแอปเรียก `scripts/review.py demo --json` สำเร็จ แล้วแสดงข้อมูลสมมติและผล −350 บาท ลองถามต่อว่า “ถ้าค่าเงินปลายงวดเป็น 35 บาทต่อดอลลาร์ล่ะ” ควรได้ยอดปลายงวด 106,750 บาทและผลหลังหักเงินฝาก +1,750 บาท
+หา Skill ไม่เจอ ให้ตรวจว่า `thai-portfolio-review/SKILL.md` อยู่ใต้ปลายทางโดยตรง พร้อม `scripts`, `references` และ `assets` ระวังโฟลเดอร์ซ้อนชื่อซ้ำ หากใช้ v0.1 ให้แตก v0.2 ลงโฟลเดอร์ใหม่ก่อนย้ายของเดิมออก
 
-ถ้าแอปหาชื่อ Skill ไม่เจอ ให้ตรวจว่า `thai-portfolio-review/SKILL.md` อยู่ใต้โฟลเดอร์ปลายทางโดยตรงพร้อม `scripts`, `references` และ `assets` ตรวจโฟลเดอร์ที่เปิด สิทธิ์รันคำสั่ง และเปิด session ใหม่ ถ้าแอปไม่อนุญาตให้รันสคริปต์ ให้ลอง CLI กับไฟล์สมมติก่อน
+## 2. ตรวจผลแรกจากตัวอย่าง
 
-## ใช้กับข้อมูลของตัวเอง
+พิมพ์คำสั่ง demo ด้านบน แล้วถามต่อ “ถ้าคิดที่ 35 บาทต่อดอลลาร์ พอร์ตนี้เท่ากับกี่บาท” ตรวจว่ามีการเรียก `scripts/review.py webull demo` สำเร็จ ตัวอย่างนี้ทำงานออฟไลน์ได้ ไม่มีการอ่านบัญชี
 
-**เลือกขอบเขตข้อมูลก่อน** เครื่องมือของ Agent อาจส่งไฟล์หรือผลลัพธ์ไปยังผู้ให้บริการโมเดล ข้อความใน Skill ไม่ใช่ระบบกั้นสิทธิ์ หากต้องการให้ตัวเลขอยู่ในเครื่องเท่านั้น ให้รัน [CLI ส่วนตัว](skills/thai-portfolio-review/references/privacy.md) นอกแชตในโฟลเดอร์ที่ไม่ซิงก์ อย่าใส่ข้อมูลจริงใน repo นี้หรือแนบกับ GitHub Issues
+| พอร์ตสมมติ | มูลค่า USD | สัดส่วน |
+|---|---:|---:|
+| หุ้น US-DEMO | 1,500.00 | 50.00% |
+| กองทุน SAMPLE-ETF | 1,000.00 | 33.33% |
+| เงินสด | 500.00 | 16.67% |
+| **รวม** | **3,000.00** | **100.00%** |
 
-1. ทำสำเนา [แม่แบบวันเดียวภาษาไทย](skills/thai-portfolio-review/assets/demo/one-day-th.csv) หรือ [ยอดสองเวลา](skills/thai-portfolio-review/assets/demo/positions.csv) และ [รายการเงินฝากถอน](skills/thai-portfolio-review/assets/demo/flows.csv) ลบข้อมูลส่วนบุคคล ใช้ชื่อแทนบัญชี อ่าน [กติกาหัวตาราง](skills/thai-portfolio-review/references/input.md)
-2. ถ้ายอมให้ Agent ประมวลผลข้อมูลที่เลือกได้ ให้เรียกชื่อ Skill แล้วระบุไฟล์และสิทธิ์ ตัวอย่างต่อไปนี้สำหรับชุดสมมติที่คัดลอกไว้ในโฟลเดอร์ทำงาน
-3. ถ้าตัวเลขขาด ให้ตรวจรหัสเตือน แก้สำเนา แล้วรันใหม่ การยืนยันว่าประวัติครบต้องอิงหลักฐานจริง
+ที่อัตราสมมติ 35 บาทต่อดอลลาร์ รวมเป็น **105,000 บาท** กำลังซื้อที่โบรกเกอร์แสดงไม่ได้ถูกนำมาบวกซ้ำเป็นเงินสด
 
-> ช่วยดูสัดส่วนพอร์ตจาก one-day-th.csv อนุญาตให้แสดงยอดรวมและสัดส่วนรายตลาดในแชต
->
-> เทียบ positions.csv กับ flows.csv ทั้งหมดเป็นข้อมูลสมมติ แสดงยอดในแชตได้ รายการฝากถอนครบ แต่ยังไม่รู้ว่ามีการซื้อขายระหว่างงวดไหม
+## 3. เชื่อมบัญชีจริงด้วยวิธีใดวิธีหนึ่ง
 
-กรณีหลังควรได้ยอดหลังหักเงิน −350 บาทและคำถามเกี่ยวกับประวัติการถือ ยอดหุ้นต้นกับปลายเท่ากันยังบอกไม่ได้ว่าระหว่างทางมีการขายแล้วซื้อกลับหรือเปล่า [ดูวิธีคำนวณ](skills/thai-portfolio-review/references/report.md) และ [การแก้ข้อผิดพลาด](skills/thai-portfolio-review/references/recovery.md)
+### Webull Cloud MCP · รุ่นทดลอง
 
-### ใช้ CLI โดยตรง
+เปิดแชตบนเครื่องที่เปิดเบราว์เซอร์ได้ ใช้ `$thai-portfolio-review` สำหรับ Codex หรือ `/thai-portfolio-review` สำหรับ Claude Code แล้วต่อท้ายด้วยคำขอนี้
 
-รันจากโฟลเดอร์ Skill ที่แตก ZIP แล้ว หรือ `skills/thai-portfolio-review` ใน source checkout ใช้ `python3.11` แทน `python3` ได้
+> webull cloud อนุญาตให้อ่านบัญชีเงินสดไทยหนึ่งครั้งและแสดงเฉพาะยอดรวมกับสัดส่วนรายสกุลเงินในแชต
+
+เลือกบัญชีเดียวที่หน้า Webull และเลือก **Non-Trading** เท่านั้น ยืนยันแล้วรอให้เบราว์เซอร์กลับมาที่เครื่องเดิมภายใน 5 นาที ไม่ส่งคีย์ รหัสยืนยัน หรือ URL กลับเข้าแชต ตัวเชื่อมขอ `account:read` และใช้โทเคนในหน่วยความจำระหว่างการรันครั้งเดียว
+
+หน้าเว็บยืนยันสำเร็จเป็นเพียงขั้นตอนเข้าสู่ระบบ ให้ตรวจผลจริงในแชตอีกครั้ง หาก `blocked` ให้หยุดและดู [ข้อจำกัดที่ทดสอบพบ](TESTING.md) การรองรับ Cloud MCP ยังขึ้นกับสิทธิ์และรูปแบบผลตอบกลับของ Webull
+
+### Webull CLI · สำหรับผู้มีสิทธิ์ OpenAPI
+
+ติดตั้งและล็อกอินกับ [Webull CLI v1.1.0](https://github.com/webull-inc/webull-openapi-cli/releases/tag/v1.1.0) ตาม [คู่มือสำหรับประเทศไทย](WEBULL.md) ทำขั้นล็อกอินนอก Agent การล็อกอินใหม่ใน CLI รุ่นนี้อาจเขียนทับโปรไฟล์เดิม
+
+- พิมพ์ `webull status` ต่อท้ายชื่อ Skill เพื่อตรวจรุ่น CLI กับภูมิภาคของโปรไฟล์ ยังไม่ได้อ่านบัญชี
+- พิมพ์ `webull live อนุญาตให้อ่านบัญชีเงินสดหนึ่งครั้งและสรุปยอดในแชต` เพื่ออ่านพอร์ต ถ้ามีหลายบัญชีให้เลือกผ่านชื่อแทน
+- เพิ่ม “คิดเป็นบาทที่ 35 บาทต่อดอลลาร์” เมื่อต้องการใช้เรตที่กำหนดเอง เพิ่ม “อนุญาตแสดงชื่อและจำนวนหุ้นด้วย” เฉพาะเมื่อต้องการเปิดรายละเอียด
+
+**ขอบเขต Read-only อยู่ที่ตัวเชื่อม** คำสั่งบัญชีที่อนุญาตมีเพียงรายการบัญชี ยอดรายสกุล และรายการถือครอง โปรแกรม Webull CLI เองมีความสามารถอื่นรวมถึงเทรด และสิทธิ์ Non-Trading ของ Cloud อาจยังจัดการ watchlist ได้ ตัวเชื่อมไม่เรียกความสามารถเหล่านั้น อย่าให้ Agent ใช้ CLI หรือ MCP อื่นที่มีสิทธิ์กว้างโดยไม่ตรวจคำสั่ง
+
+## 4. อ่านผลให้ตรงกับข้อมูล
+
+- แสดงยอดเงินสดและมูลค่าหลักทรัพย์แยกตามสกุลเงิน สัดส่วนใช้ยอดรวมภายในสกุลนั้นเป็นฐาน ถ้ามี USD และยังไม่กำหนดอัตราแลกเปลี่ยน จะไม่มีเลขรวมเป็นบาท
+- เวลาในรายงานคือเวลาดึงข้อมูล ราคาที่โบรกเกอร์ส่งมาอาจล่าช้า เมื่อยอดจากจำนวนหุ้นคูณราคากับยอดโบรกเกอร์ไม่ตรงกัน โปรแกรมแสดงส่วนต่างและงดสรุปรวม
+- รองรับบัญชีเงินสด หุ้นสหรัฐฯ และ ETF แบบถือซื้อ กับเงินสด USD/THB ข้อมูลจุดเวลาเดียวไม่พอวัดผลตอบแทนย้อนหลัง ยังไม่รองรับมาร์จิน สัญญาอนุพันธ์ สถานะขายชอร์ต หรือการคิดภาษี
+
+<a id="private"></a>
+## เก็บตัวเลขไว้ในเครื่อง
+
+รันใน Terminal ส่วนตัวจากโฟลเดอร์ของ Skill และกำหนดชื่อรายงานใหม่ในโฟลเดอร์ส่วนตัวนอก Git กรณีต้องการยืนยันเฉพาะสถานะโดยไม่แสดงยอด ให้ใช้ `--check-only`
 
 ```sh
-python3 scripts/review.py demo
-python3 scripts/review.py demo --end-usd-thb 35 --json
-python3 scripts/review.py inspect --positions assets/demo/one-day-th.csv --headers-only --json
-python3 scripts/review.py snapshot --positions assets/demo/one-day-th.csv --summary-only --json
-python3 scripts/review.py compare --positions assets/demo/positions.csv --flows assets/demo/flows.csv --flows-complete --json
-python3 scripts/review.py compare --positions assets/demo/positions.csv --flows assets/demo/flows.csv --manifest assets/demo/manifest.json --local-report demo-report.md
+python3 scripts/review.py webull cloud --confirm-read --local-report "$HOME/webull-summary.md"
+python3 scripts/review.py webull live --confirm-read --check-only --json
 ```
 
-`--total-only` ใช้ดูเฉพาะยอดรวมวันเดียว `--summary-only` ซ่อนชื่อแทนบัญชี รหัสสินทรัพย์และแถวที่มา `--local-report` บันทึก Markdown ในไฟล์ใหม่เท่านั้น ตัวอย่าง manifest ใช้เฉพาะข้อมูลจำลอง ห้ามนำไปยืนยันเงื่อนไขของพอร์ตอื่น
+คำสั่งสองบรรทัดนี้เป็นทางเลือกแยกกัน เลือกเฉพาะบรรทัดที่ตรงกับวิธีเชื่อมของคุณ ห้ามแนบรายงานจริงใน GitHub Issues โปรดอ่าน [ความเป็นส่วนตัว](skills/thai-portfolio-review/references/privacy.md)
 
-## ขอบเขต v0.1.0
+<a id="csv"></a>
+## เทียบพอร์ตจากไฟล์โดยไม่ต้องต่อ Webull
 
-รองรับหุ้นที่ถือจริงและเงินสด THB/USD ตามแม่แบบ สรุปหนึ่งเวลาหรือเทียบสองเวลา ธุรกรรมภายนอกเป็นเงินบาท ข้อมูลไม่ตรงแบบอาจต้องจัดหัวตารางเอง ตัวโปรแกรมไม่ดึงราคาตลาด ไม่ต่อบัญชีโบรกเกอร์ และไม่มีการส่งคำสั่งซื้อขาย ยังไม่รองรับหนี้ มาร์จิน สัญญาล่วงหน้า การคำนวณภาษี หรืออัตราผลตอบแทนแบบ TWR/XIRR
+ใช้ `demo` เดิมสำหรับตัวอย่างเงินฝาก 5,000 บาท พอร์ตเพิ่ม 4,650 บาท หลังหักเงินฝากจึงลดลง 350 บาท เป็นคนละตัวอย่างกับ `webull demo`
 
-อัปเดตโดยแตก Release ใหม่ในโฟลเดอร์สะอาด ตรวจ checksum และทดลอง demo ก่อนเปลี่ยนรุ่น ถอนโดยนำเฉพาะโฟลเดอร์ Skill ของแอปนั้นออก แล้วเปิด session ใหม่ เก็บข้อมูลและรายงานส่วนตัวแยกจากโฟลเดอร์ติดตั้ง
+```sh
+python3 scripts/review.py demo --json
+python3 scripts/review.py snapshot --positions assets/demo/one-day-th.csv --summary-only
+python3 scripts/review.py compare --positions assets/demo/positions.csv --flows assets/demo/flows.csv --flows-complete
+```
 
-[ผลการทดสอบและข้อจำกัด](TESTING.md) · [ร่วมพัฒนา](CONTRIBUTING.md) · [ความปลอดภัย](SECURITY.md) · [MIT](LICENSE)
+[แม่แบบไทยและอังกฤษ](skills/thai-portfolio-review/assets/demo/) · [เตรียมข้อมูล](skills/thai-portfolio-review/references/input.md) · [สูตรและข้อจำกัด](skills/thai-portfolio-review/references/report.md) · [แก้ปัญหา](skills/thai-portfolio-review/references/recovery.md)
+
+ถอนการติดตั้งโดยนำเฉพาะโฟลเดอร์ Skill ออกและเปิดแชตใหม่ สิทธิ์ที่เคยให้กับผู้ให้บริการต้องเพิกถอนแยกใน Webull
+
+[การทดสอบ](TESTING.md) · [ร่วมพัฒนา](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
 เพื่อการศึกษาและวิจัยเท่านั้น ไม่ใช่คำแนะนำการลงทุน ผลย้อนหลังไม่รับประกันผลตอบแทนในอนาคต ผู้ลงทุนควรศึกษาความเสี่ยงก่อนตัดสินใจ

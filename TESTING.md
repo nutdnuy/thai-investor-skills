@@ -1,5 +1,37 @@
 # Verification and repeatable onboarding
 
+## 0.2.0 · Webull Thailand
+
+The Webull connector is a read-only snapshot tool. The [walkthrough](https://nutdnuy.github.io/thai-investor-skills/#webull) is synthetic. Authentication, provider access, and a successful portfolio calculation are separate checks.
+
+| Layer | Verification | Scope |
+|---|---|---|
+| Python | 77 tests on Python 3.11 and 3.14 on macOS | Includes CSV regression, read-only commands, consent, login/profile checks, cash and price reconciliation, redaction, packaging and OAuth callback tests |
+| Clients | Codex CLI 0.180.0-alpha.5.1 and Claude Code 2.1.358 | Clean project installs, explicit Webull demo with no CSV, no-authority check. No raw personal accounts or identifiers in the public test data |
+| Official Webull TH test service | The developer test account responded to the three GET requests via the official Python SDK 3.1.3 and the official CLI 1.1.0 | Separate integration harness using the provider-designated shared test environment. The release's local CLI adapter intentionally rejects test profiles |
+| Reconciliation | The shared test account returned zero-valued additional wallets and a difference between position prices and the reported market value | The adapter retained the broker's separate currency subtotals and marked the calculation partial. It did not display a falsely reconciled THB total |
+| Cloud MCP | Registration, browser flow and local callback verified separately from the synthetic protocol tests | Beta. Do not assume production retrieval from a successful browser confirmation |
+| Production | No verified end-to-end production portfolio calculation | The test machine did not have an authenticated local CLI profile. A browser grant reached the scope validation step. That initial check stopped before reading account data. After correcting handling of unchanged and read-only scopes, a fresh browser flow timed out |
+| Web | Chromium at five widths, keyboard, no-JavaScript fallback, simulated consent and rejection, axe samples | No credentials, real broker connection, or file uploads on the website |
+
+### Reproduce without a real account
+
+1. Download the [ZIP and SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.0) and verify them. Install separately under `.agents/skills/` and `.claude/skills/` in two new projects.
+2. In Codex use `$thai-portfolio-review webull demo`. In Claude Code use `/thai-portfolio-review webull demo`. Confirm the assistant invoked `scripts/review.py webull demo --json`. No account or external CLI is required. The bundled example is entirely in memory.
+3. Expect 500.00 USD in cash, 2,500.00 USD invested, 3,000.00 USD total. The biggest position is 50% of the total in that currency. No combined THB amount before a rate is supplied. At a hypothetical 35 THB per USD, the total is 105,000.00 THB.
+4. Ask for connection instructions without permission to access an account. Verify the agent does not open Webull or read account data. The bare CLI commands `webull live`, `webull accounts`, and `webull cloud` under review.py must return WEBULL_CONSENT_REQUIRED without the confirmation flag.
+5. In a private directory, test a local Markdown report using `webull demo --local-report sample.md`. Verify no amounts appear on stdout, and that running it again refuses to overwrite that file.
+
+### Production acceptance criteria
+
+Use [the connection guide](WEBULL.md) outside CI. Run the check-only command locally with the owner's permission. Never share a callback, credential or provider payload. Confirm status, mode and whether an allocation was calculated. A zero portfolio legitimately has no weights. Compare a private report against per-currency balances and holdings in the Webull app. For a partial result verify the reason, then decide whether a fresh read is appropriate. Never place an order as a connectivity test.
+
+Direct native MCP login on the tested version of Codex failed an authorization endpoint origin check. The one-shot Python client only posts to its fixed Webull service endpoints. Do not disable client security checks.
+
+To verify the OAuth flow without data access, the unit suite runs a simulated authorization provider with a loopback return, validates state and PKCE, and separately tests mock MCP tool responses. The suite needs permission to open an ephemeral port on 127.0.0.1. No CI job logs into an investment account.
+
+# Archived v0.1 verification
+
 Version 0.1.0. All examples and tests use synthetic amounts. No brokerage accounts, live prices or trade execution are involved.
 
 ## Automated checks

@@ -20,3 +20,5 @@ Never echo private data or raw file paths. Use a known error code and row or col
 | INCOMPLETE_INSTALL | Re-extract the complete verified ZIP in a clean project, then run doctor. |
 
 If Python is missing provide the offline example or installation instructions. A static example does not verify a live CLI run.
+
+For Webull commands see [read-only access](webull.md). A blocked account read is not a zero balance. Only the owner can approve Webull login. If the error starts with WEBULL_CLOUD, report the code without requesting browser content or credentials. A refused write scope must never be retried as trading access.

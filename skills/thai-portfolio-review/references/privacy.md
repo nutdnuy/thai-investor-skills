@@ -12,4 +12,15 @@ For two snapshots use `compare` in place of `snapshot` and follow the [report ru
 
 **Chat mode** sends tool output into the conversation. Use only the fields and files authorized. For one total and date only, select `snapshot --total-only`. For narrower consent use the private path. The `--summary-only` option hides account aliases and line references, but still returns amounts, groups, units, percentages, dates and warnings. Even a header check passes column metadata through the client.
 
-Do not post statements, keys, OTPs, personal paths or unredacted traces in issues. Remove personal fields from copies. A file parser cannot identify every secret. Revoke accidentally exposed credentials through the provider's official account tools. No broker integration is required or installed.
+Do not post statements, keys, OTPs, personal paths or unredacted traces in issues. Remove personal fields from copies. A file parser cannot identify every secret. Revoke accidentally exposed credentials through the provider's official account tools. No broker credentials are needed for files or demos.
+
+## Webull
+
+Account reads are optional. Choose an isolated terminal outside chat if the client must never receive real amounts. See [Webull access](webull.md). The local CLI stores credentials separately and is capable of trading outside this wrapper. Cloud opens the official OAuth page and keeps its token only for the current invocation. Use one Thai cash account with Non-Trading only. Never paste a callback or credentials into chat.
+
+Use a new report filename in an existing local folder that is outside the project and not synced. In the installed skill directory run one of these commands only with explicit permission. The first opens browser authorization, the second requires a preconfigured CLI profile.
+
+```sh
+python3.11 scripts/review.py webull cloud --confirm-read --local-report "$HOME/webull-cloud-private.md"
+python3.11 scripts/review.py webull live --confirm-read --local-report "$HOME/webull-local-private.md"
+```

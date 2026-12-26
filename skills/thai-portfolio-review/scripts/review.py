@@ -1,4 +1,4 @@
-"""Local, offline THB review. All paths except the demo are explicitly supplied."""
+"""THB portfolio review with optional Webull TH reads. All paths except the demo are explicitly supplied."""
 
 import argparse
 from decimal import Decimal, localcontext
@@ -11,7 +11,7 @@ if sys.version_info < (3, 11):
 sys.dont_write_bytecode = True
 
 # The version check precedes importing modules with Python 3.11 syntax.
-from review_core import VERSION
+from review_core import VERSION, webull_th
 from review_core.csv_input import InputError, NUMBER, inspect_headers, read_flows, read_positions
 from review_core.reconcile import compare
 from review_core.render import encode, local_report, report
@@ -29,6 +29,7 @@ class Arguments(argparse.ArgumentParser):
 def parse(argv):
     parser = Arguments(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest="command", required=True)
+    webull_th.register(sub)
     for action in ("demo", "doctor", "inspect", "snapshot", "compare"):
         p = sub.add_parser(action, allow_abbrev=False)
         out = p.add_mutually_exclusive_group()
@@ -94,6 +95,8 @@ def demo(rate):
 
 
 def run(args):
+    if args.command == "webull":
+        return webull_th.run(args)
     if args.command == "doctor":
         needed = ["manifest.json", "positions.csv", "flows.csv", "one-day-th.csv"]
         if not all((DEMO / n).is_file() for n in needed):
