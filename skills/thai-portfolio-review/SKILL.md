@@ -10,12 +10,14 @@ This skill reviews CSV files offline or a Webull Thailand cash snapshot through 
 
 ## Webull requests take priority over the CSV flow
 
+When the user declines login or requests an offline test, use only the synthetic Webull demo if they want a calculation. Never start authorization, check a personal profile, or query a broker. If they just want instructions, do not run anything.
+
 Use [Webull instructions](references/webull.md) for any Webull or วีบูลล์ question. Never read portfolio files, profiles, environment secrets or browser state for a Webull request. Never run the Webull vendor CLI or MCP tools directly. Run only the packaged calculator below, using its installed path.
 
 - For “webull demo” run `python3.11 scripts/review.py webull demo --json` immediately. This is a separate no-CSV example. Use `--usd-thb 35` only for a requested rate. No account or network needed.
 - For “webull status” run `python3.11 scripts/review.py webull status --json`. This checks local CLI metadata only.
 - For “webull cloud” use the one-session browser OAuth route. For “webull live” use the existing official CLI profile. Both require explicit permission to read once and to show the requested summary. Without it, ask what may be sent to the model and whether the user wants one read. Never request a key, token, code, URL or account number. If the user asks for private instructions, provide the command without running it.
-- With permission run `python3.11 scripts/review.py webull cloud --confirm-read --json` or `python3.11 scripts/review.py webull live --confirm-read --json`. Only add `--details` when holdings identifiers were explicitly authorized. For verification without figures append `--check-only`. Report the actual result, including any blocks. No fallback to examples or unrelated tools.
+- With permission run `python3.11 scripts/review.py webull cloud --confirm-read --json` or `python3.11 scripts/review.py webull live --confirm-read --json`. Only add `--details` when holdings identifiers were explicitly authorized. For verification without figures append `--check-only`. Report the actual result, including any blocks and the safe error stage when available. Never retry an OAuth prompt without the user requesting a new attempt. No fallback to examples or unrelated tools.
 - Report amounts and weights by currency. Only state a combined baht amount when supplied by the program. A browser confirmation alone cannot establish a successful read. Then stop.
 
 

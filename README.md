@@ -4,7 +4,7 @@
 
 `thai-portfolio-review` แยกเงินสดกับหุ้นและ ETF สหรัฐฯ คำนวณสัดส่วนรายสกุลเงิน และบอกว่าหลักทรัพย์ตัวใหญ่ที่สุดมีน้ำหนักเท่าไร ใช้กับบัญชีเงินสดครั้งละหนึ่งบัญชี ตัวเชื่อมนี้ไม่มีคำสั่งซื้อขายหรือแก้ไขบัญชี
 
-**[ลองตัวอย่าง 3,000 USD](https://nutdnuy.github.io/thai-investor-skills/#webull)** · [ดาวน์โหลด v0.2.0](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip) · [วิธีเชื่อม Webull](WEBULL.md) · [English](README.en.md)
+**[ลองตัวอย่าง 3,000 USD](https://nutdnuy.github.io/thai-investor-skills/#webull)** · [ดาวน์โหลด v0.2.1-rc.1](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.1-rc.1/thai-portfolio-review-v0.2.1-rc.1.zip) · [วิธีเชื่อม Webull](WEBULL.md) · [English](README.en.md)
 
 ## อยากเริ่มตรงไหน
 
@@ -18,11 +18,11 @@
 
 **ก่อนเชื่อมบัญชีจริง** ผลลัพธ์ที่ Agent อ่านอาจส่งไปยังผู้ให้บริการโมเดล หากต้องการให้ข้อมูลอยู่ในเครื่อง ให้ใช้ [โหมดรายงานส่วนตัว](#private) ใน Terminal นอกแชต หน้าเว็บตัวอย่างไม่รับคีย์ ไฟล์พอร์ต หรือข้อมูลล็อกอิน
 
-**สถานะ v0.2.0** ทดสอบตัวอย่างใน Codex และ Claude Code แล้ว การเรียกรายการบัญชี ยอดเงิน และรายการถือครองผ่าน API ของ Webull ผ่านบนระบบทดสอบไทย ส่วนการอ่านพอร์ตจริงยังอยู่ระหว่างตรวจสอบ ดู [ผลการทดสอบ](TESTING.md) ก่อนใช้งาน
+**สถานะ v0.2.1-rc.1** ทดสอบตัวอย่างใน Codex และ Claude Code แล้ว การเรียกรายการบัญชี ยอดเงิน และรายการถือครองผ่าน API ของ Webull ผ่านบนระบบทดสอบไทย รุ่นทดสอบนี้แก้การตรวจสิทธิ์ OAuth และรองรับรายการเครื่องมือหลายหน้า ยังไม่ได้ยืนยันการอ่านพอร์ตส่วนตัวครบทั้งสองแอป ดู [ผลการทดสอบ](TESTING.md) ก่อนใช้งาน
 
 ## 1. ติดตั้งในโฟลเดอร์ทำงานใหม่
 
-ดาวน์โหลด [ไฟล์ Skill ZIP](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip) และ [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/SHA256SUMS) จาก [Release เดียวกัน](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.0) ตรวจ checksum แล้วแตกทั้งโฟลเดอร์ลงในตำแหน่งของแอป เปิดโปรเจกต์นั้นและเริ่มแชตใหม่
+ดาวน์โหลด [ไฟล์ Skill ZIP](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.1-rc.1/thai-portfolio-review-v0.2.1-rc.1.zip) และ [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.1-rc.1/SHA256SUMS) จาก [Release เดียวกัน](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.1-rc.1) ตรวจ checksum แล้วแตกทั้งโฟลเดอร์ลงในตำแหน่งของแอป เปิดโปรเจกต์นั้นและเริ่มแชตใหม่
 
 | แอป | โฟลเดอร์ปลายทาง | พิมพ์ในแชต |
 |---|---|---|
@@ -42,7 +42,7 @@ shasum -a 256 -c SHA256SUMS
 
 ```sh
 mkdir -p .agents/skills
-unzip -n thai-portfolio-review-v0.2.0.zip -d .agents/skills
+unzip -n thai-portfolio-review-v0.2.1-rc.1.zip -d .agents/skills
 python3 .agents/skills/thai-portfolio-review/scripts/review.py doctor --json
 ```
 
@@ -50,11 +50,11 @@ python3 .agents/skills/thai-portfolio-review/scripts/review.py doctor --json
 
 ```sh
 mkdir -p .claude/skills
-unzip -n thai-portfolio-review-v0.2.0.zip -d .claude/skills
+unzip -n thai-portfolio-review-v0.2.1-rc.1.zip -d .claude/skills
 python3 .claude/skills/thai-portfolio-review/scripts/review.py doctor --json
 ```
 
-ถ้า `python3` เป็นรุ่นเก่า ลอง `python3.11` หรือ `/opt/homebrew/bin/python3` บน Mac รอให้เห็น `ready` และเวอร์ชัน `0.2.0` ก่อนเปิดแชต คำสั่ง doctor ตรวจเฉพาะแพ็กเกจ
+ถ้า `python3` เป็นรุ่นเก่า ลอง `python3.11` หรือ `/opt/homebrew/bin/python3` บน Mac รอให้เห็น `ready` และเวอร์ชัน `0.2.1-rc.1` ก่อนเปิดแชต คำสั่ง doctor ตรวจเฉพาะแพ็กเกจ
 
 </details>
 
@@ -62,14 +62,14 @@ python3 .claude/skills/thai-portfolio-review/scripts/review.py doctor --json
 <summary>วิธีติดตั้งด้วย PowerShell บน Windows</summary>
 
 ```powershell
-Get-FileHash .\thai-portfolio-review-v0.2.0.zip -Algorithm SHA256
+Get-FileHash .\thai-portfolio-review-v0.2.1-rc.1.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
 ถ้าตรงกันให้แตกไฟล์ ตัวอย่างนี้ใช้ Codex เปลี่ยน `.agents` เป็น `.claude` สำหรับ Claude Code
 
 ```powershell
-Expand-Archive -LiteralPath .\thai-portfolio-review-v0.2.0.zip -DestinationPath .agents\skills
+Expand-Archive -LiteralPath .\thai-portfolio-review-v0.2.1-rc.1.zip -DestinationPath .agents\skills
 py -3.11 .agents\skills\thai-portfolio-review\scripts\review.py doctor --json
 ```
 

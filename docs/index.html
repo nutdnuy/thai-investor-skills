@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
-<title>สรุปพอร์ต Webull Thailand และไฟล์ CSV · Thai Portfolio Review v0.2.0</title>
+<title>สรุปพอร์ต Webull Thailand และไฟล์ CSV · Thai Portfolio Review v0.2.1-rc.1</title>
 <style>
 /* Embedded font notices. The site code license does not apply to these fonts.
 Copyright 2019 The Anuphan Project Authors (https://github.com/cadsondemak/Anuphan)
@@ -288,7 +288,7 @@ h1,#blockedTitle{font:var(--qc-type-h2);line-height:1.3}}
 <main id="main">
 <noscript><h1>ทดลองสรุปพอร์ต Webull Thailand</h1><p>สมมติว่ามีเงินสด 500 ดอลลาร์ หุ้น 1,500 ดอลลาร์ และ ETF 1,000 ดอลลาร์ รวม 3,000 ดอลลาร์ เทียบเท่า 105,000 บาทที่อัตราสมมติ 35 บาทต่อดอลลาร์ เปิด JavaScript เพื่อทดลองใช้โดยไม่ต้องใส่ข้อมูลจริง</p><h2>ตัวอย่างเทียบยอดจาก CSV</h2><p>ข้อมูลจำลอง 30 พ.ย.–15 ธ.ค. 2026 ยอดเพิ่มจาก 100,000 เป็น 104,650 บาท หลังหักเงินฝาก 5,000 บาท ผลราคาหุ้น +1,750 บาท และผลค่าเงิน −2,100 บาท รวม −350 บาท ไม่มีรายการอื่น เปิด JavaScript เพื่อทดลองเปลี่ยนค่าเงิน</p><p><a href="https://github.com/nutdnuy/thai-investor-skills">อ่านวิธีติดตั้งบน GitHub</a> · <a href="https://github.com/nutdnuy/thai-investor-skills/blob/main/WEBULL.md">ดูวิธีเชื่อมต่อ Webull</a></p></noscript>
 </main>
-<footer><span>v0.2.0 · ตัวอย่างออฟไลน์ · ข้อมูลสมมติ</span><span>เพื่อการศึกษาและวิจัย ไม่ใช่คำแนะนำการลงทุน</span></footer>
+<footer><span>v0.2.1-rc.1 · ตัวอย่างออฟไลน์ · ข้อมูลสมมติ</span><span>เพื่อการศึกษาและวิจัย ไม่ใช่คำแนะนำการลงทุน</span></footer>
 <div id="live" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 <script>
 const main=document.querySelector('main');
@@ -339,7 +339,7 @@ function sampleAccount(){
  <p class="aside-note">หุ้น 10 หน่วย × 150.00 ดอลลาร์<br>ETF 5 หน่วย × 200.00 ดอลลาร์</p>`;
 }
 function start(){
- frame(`<div class="head">Thai Portfolio Review · v0.2.0</div>
+ frame(`<div class="head">Thai Portfolio Review · v0.2.1-rc.1</div>
  <h1>ดูพอร์ต Webull<br>จากแชตที่ใช้อยู่</h1>
  <p>ใช้ Codex หรือ Claude Code สรุปเงินสด หุ้น และ ETF จากบัญชี Webull Thailand แยกยอดดอลลาร์และบาท</p>
  <div class="prompt">Cloud MCP รุ่นเบต้า · ให้สิทธิ์ผ่านหน้า Webull โดยไม่ต้องสร้าง API Key หรือติดตั้ง Webull CLI</div>
@@ -437,12 +437,12 @@ function incomplete(){
 }
 function install(){
  const dir=activeClient==='claude'?'.claude/skills/':'.agents/skills/';
- frame(`<div class="head">Thai Portfolio Review · v0.2.0</div>
+ frame(`<div class="head">Thai Portfolio Review · v0.2.1-rc.1</div>
  <h1 class="install-name">ติดตั้ง Skill ในเครื่อง</h1>
  <p>เตรียม Python 3.11 ขึ้นไปบนคอมพิวเตอร์ แล้วเลือกแอปที่จะใช้ เปิดพอร์ตสมมติได้ทันทีหลังติดตั้ง Skill</p>
  ${clients()}
- ${actions(`<a id="download" class="primary" href="${repo}/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip">ดาวน์โหลด Skill (ZIP)</a>`)}
- <a id="verify" class="doc" href="${repo}/releases/tag/v0.2.0">ตรวจ SHA256SUMS บน GitHub</a>
+ ${actions(`<a id="download" class="primary" href="${repo}/releases/download/v0.2.1-rc.1/thai-portfolio-review-v0.2.1-rc.1.zip">ดาวน์โหลด Skill (ZIP)</a>`)}
+ <a id="verify" class="doc" href="${repo}/releases/tag/v0.2.1-rc.1">ตรวจ SHA256SUMS บน GitHub</a>
  <small>ดาวน์โหลดผ่านอินเทอร์เน็ต ตรวจไฟล์ก่อนแตก ZIP หากเคยติดตั้ง ให้ลองในโฟลเดอร์ใหม่เพื่อเก็บรุ่นเดิมไว้</small>`,
  `<div class="head">วิธีติดตั้งสำหรับ ${appName()}</div>
  <h2>ลองกับข้อมูลสมมติก่อน</h2>

@@ -1,12 +1,12 @@
 # Verification and repeatable onboarding
 
-## 0.2.0 · Webull Thailand
+## 0.2.1-rc.1 · Webull Thailand
 
 The Webull connector is a read-only snapshot tool. The [walkthrough](https://nutdnuy.github.io/thai-investor-skills/#webull) is synthetic. Authentication, provider access, and a successful portfolio calculation are separate checks.
 
 | Layer | Verification | Scope |
 |---|---|---|
-| Python | 77 tests on Python 3.11 and 3.14 on macOS | Includes CSV regression, read-only commands, consent, login/profile checks, cash and price reconciliation, redaction, packaging and OAuth callback tests |
+| Python | 89 tests on Python 3.11 and 3.14 on macOS | Includes CSV regression, read-only commands, consent, login/profile checks, cash and price reconciliation, redaction, packaging and OAuth callback tests |
 | Clients | Codex CLI 0.180.0-alpha.5.1 and Claude Code 2.1.358 | Clean project installs, explicit Webull demo with no CSV, no-authority check. No raw personal accounts or identifiers in the public test data |
 | Official Webull TH test service | The developer test account responded to the three GET requests via the official Python SDK 3.1.3 and the official CLI 1.1.0 | Separate integration harness using the provider-designated shared test environment. The release's local CLI adapter intentionally rejects test profiles |
 | Reconciliation | The shared test account returned zero-valued additional wallets and a difference between position prices and the reported market value | The adapter retained the broker's separate currency subtotals and marked the calculation partial. It did not display a falsely reconciled THB total |
@@ -14,9 +14,15 @@ The Webull connector is a read-only snapshot tool. The [walkthrough](https://nut
 | Production | No verified end-to-end production portfolio calculation | The test machine did not have an authenticated local CLI profile. A browser grant reached the scope validation step. That initial check stopped before reading account data. After correcting handling of unchanged and read-only scopes, a fresh browser flow timed out |
 | Web | Chromium at five widths, keyboard, no-JavaScript fallback, simulated consent and rejection, axe samples | No credentials, real broker connection, or file uploads on the website |
 
+### OAuth regression coverage in this release candidate
+
+`tests/test_oauth_onboarding.py` uses a synthetic registration, browser and token response, an actual local loopback listener, and simulated account reads. It calls the real CLI entry point and checks the final valuation and allocation. It also verifies that write grants stop before the account request and conflicting region fields stop before retrieving balances. `tests/test_mcp_transport.py` covers paged discovery, cursors and bounded event streams.
+
+No Webull account is needed for the regression suite. The earlier production observations above relate to the 0.2.0 preview. The latest release candidate has not been validated against a personal portfolio. The production gate remains open until both clients independently return confirmed live results.
+
 ### Reproduce without a real account
 
-1. Download the [ZIP and SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.0) and verify them. Install separately under `.agents/skills/` and `.claude/skills/` in two new projects.
+1. Download the [ZIP and SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.1-rc.1) and verify them. Install separately under `.agents/skills/` and `.claude/skills/` in two new projects.
 2. In Codex use `$thai-portfolio-review webull demo`. In Claude Code use `/thai-portfolio-review webull demo`. Confirm the assistant invoked `scripts/review.py webull demo --json`. No account or external CLI is required. The bundled example is entirely in memory.
 3. Expect 500.00 USD in cash, 2,500.00 USD invested, 3,000.00 USD total. The biggest position is 50% of the total in that currency. No combined THB amount before a rate is supplied. At a hypothetical 35 THB per USD, the total is 105,000.00 THB.
 4. Ask for connection instructions without permission to access an account. Verify the agent does not open Webull or read account data. The bare CLI commands `webull live`, `webull accounts`, and `webull cloud` under review.py must return WEBULL_CONSENT_REQUIRED without the confirmation flag.

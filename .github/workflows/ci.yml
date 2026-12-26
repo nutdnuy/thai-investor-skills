@@ -41,7 +41,7 @@ jobs:
           import zipfile
           from pathlib import Path
 
-          version = "0.2.0"
+          version = "0.2.1-rc.1"
           archive = Path("dist") / f"thai-portfolio-review-v{version}.zip"
           for client in (".agents", ".claude"):
               with tempfile.TemporaryDirectory(prefix="พอร์ต ตัวอย่าง ") as workspace:

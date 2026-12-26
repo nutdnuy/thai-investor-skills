@@ -16,6 +16,7 @@ from time import monotonic
 from urllib import error, parse, request
 import webbrowser
 
+from . import VERSION
 from .csv_input import InputError
 from .webull_bridge import _fields
 
@@ -42,6 +43,46 @@ def _decoded(data):
         raise InputError("WEBULL_CLOUD_SHAPE") from None
 
 
+def _sse_response(stream, request_id):
+    """Read one complete, matching JSON-RPC event without waiting for EOF."""
+    line = bytearray()
+    event = bytearray()
+    first = True
+    after_cr = False
+    remaining = MAX_DATA
+    deadline = monotonic() + 25
+    while chunk := stream.read1(min(8192, remaining + 1)):
+        remaining -= len(chunk)
+        if remaining < 0:
+            raise InputError("WEBULL_INCOMPLETE")
+        if monotonic() >= deadline:
+            raise InputError("WEBULL_TIMEOUT")
+        for byte in chunk:
+            if after_cr and byte == 10:
+                after_cr = False
+                continue
+            after_cr = byte == 13
+            if byte not in (10, 13):
+                line.append(byte)
+                continue
+            if first:
+                line = line.removeprefix(b"\xef\xbb\xbf")
+                first = False
+            if line:
+                field, _, value = line.partition(b":")
+                if field == b"data":
+                    event.extend(value.removeprefix(b" "))
+                    event.append(10)
+                line.clear()
+                continue
+            if event.strip():
+                item = _decoded(event)
+                if isinstance(item, dict) and "id" in item and item["id"] == request_id:
+                    return item
+            event.clear()
+    raise InputError("WEBULL_CLOUD_SHAPE")
+
+
 def _post(url, payload, headers=None):
     if url not in (MCP, REGISTER, TOKEN):
         raise InputError("WEBULL_DENIED")
@@ -65,16 +106,7 @@ def _post(url, payload, headers=None):
             if r.status == 202:
                 return {}, session
             if r.headers.get_content_type() == "text/event-stream":
-                size = 0
-                for line in r:
-                    size += len(line)
-                    if size > MAX_DATA:
-                        break
-                    if line.startswith(b"data:"):
-                        item = _decoded(line[5:].strip())
-                        if isinstance(item, dict) and item.get("id") == payload.get("id"):
-                            return item, session
-                raise InputError("WEBULL_CLOUD_SHAPE")
+                return _sse_response(r, payload.get("id")), session
             body = r.read(MAX_DATA + 1)
             if len(body) > MAX_DATA:
                 raise InputError("WEBULL_INCOMPLETE")
@@ -94,6 +126,7 @@ def _callback(path, state):
         or url.netloc
         or url.scheme
         or pairs.get("state") != [state]
+        or ("iss" in pairs and pairs["iss"] != [API])
         or "error" in pairs
     ):
         raise InputError("WEBULL_CLOUD_DECLINED")
@@ -103,21 +136,31 @@ def _callback(path, state):
     return code[0]
 
 
-def _bearer(grant):
-    if not isinstance(grant, dict) or "error" in grant:
-        raise InputError("WEBULL_CLOUD_TOKEN")
-    # RFC 6749 section 5.1: an omitted scope means unchanged requested scope.
-    # No implicit defaults for empty or malformed scopes, or for a grant with writes.
-    raw = grant.get("scope", SCOPE)
+def _validate_scope(raw, stage):
+    """Request only account:read. Reject writes and unknown grants at both boundaries."""
+
+    def denied(code):
+        exc = InputError(code)
+        exc.stage = stage
+        raise exc
+
+    # Keep the provider's raw response out of both exceptions and output.
     if not isinstance(raw, str):
-        raise InputError("WEBULL_CLOUD_SCOPE")
+        denied("WEBULL_CLOUD_SCOPE")
     granted = set(raw.replace(",", " ").split())
     if granted.intersection({"order:write", "instruction:all"}):
-        raise InputError("WEBULL_CLOUD_WRITE_SCOPE")
+        denied("WEBULL_CLOUD_WRITE_SCOPE")
     if SCOPE not in granted or not granted.issubset(
         {SCOPE, "market:read", "order:read", "instrument:read"}
     ):
-        raise InputError("WEBULL_CLOUD_SCOPE")
+        denied("WEBULL_CLOUD_SCOPE")
+
+
+def _bearer(grant):
+    if not isinstance(grant, dict) or "error" in grant:
+        raise InputError("WEBULL_CLOUD_TOKEN")
+    # Section 5.1 of RFC 6749 permits omission only for an unchanged scope.
+    _validate_scope(grant.get("scope", SCOPE), "token")
     token = grant.get("access_token")
     if (
         str(grant.get("token_type")).lower() != "bearer"
@@ -191,8 +234,7 @@ def _authorize():
             client = registration.get("client_id") if isinstance(registration, dict) else None
             if not isinstance(client, str) or not client:
                 raise InputError("WEBULL_CLOUD_REGISTRATION")
-            if registration.get("scope", SCOPE) != SCOPE:
-                raise InputError("WEBULL_CLOUD_SCOPE")
+            _validate_scope(registration.get("scope", SCOPE), "registration")
             if registration.get("redirect_uris", [callback]) != [callback]:
                 raise InputError("WEBULL_CLOUD_REDIRECT")
             query = {
@@ -220,7 +262,7 @@ def _authorize():
                 raise InputError(
                     "WEBULL_CLOUD_TIMEOUT" if code is None else "WEBULL_CLOUD_DECLINED"
                 )
-    except OSError:
+    except (OSError, webbrowser.Error):
         raise InputError("WEBULL_CLOUD_LOOPBACK") from None
     grant, _ = _post(
         TOKEN,
@@ -316,6 +358,7 @@ class Cloud:
         self._session = None
         self._seq = 0
         self._tools = {}
+        self._stage = "authorization"
 
     def _rpc(self, method, params, notification=False):
         if not self._token:
@@ -343,27 +386,51 @@ class Cloud:
         return response["result"]
 
     def connect(self):
+        self._stage = "authorization"
         self._token = _authorize()
+        self._stage = "initialize"
         result = self._rpc(
             "initialize",
             {
                 "protocolVersion": "2025-06-18",
                 "capabilities": {},
-                "clientInfo": {"name": "thai-portfolio-review", "version": "0.2.0"},
+                "clientInfo": {"name": "thai-portfolio-review", "version": VERSION},
             },
         )
         self.protocol = result.get("protocolVersion")
         if self.protocol not in ("2025-03-26", "2025-06-18", "2025-11-25"):
             raise InputError("WEBULL_CLOUD_PROTOCOL")
         self._rpc("notifications/initialized", {}, True)
-        tools = self._rpc("tools/list", {})
-        self._tools = {
-            t["name"]: t.get("inputSchema", {})
-            for t in tools.get("tools", [])
-            if isinstance(t, dict) and t.get("name") in TOOLS
-        }
-        if len(self._tools) != len(TOOLS):
+        self._stage = "discovery"
+        self._tools = {}
+        selected = {}
+        seen = set()
+        params = {}
+        for _ in range(32):
+            page = self._rpc("tools/list", params)
+            tools = page.get("tools")
+            if not isinstance(tools, list):
+                raise InputError("WEBULL_CLOUD_TOOLS")
+            for tool in tools:
+                if not isinstance(tool, dict) or tool.get("name") not in TOOLS:
+                    continue
+                name = tool["name"]
+                schema = tool.get("inputSchema", {})
+                if name in selected or not isinstance(schema, dict):
+                    raise InputError("WEBULL_CLOUD_TOOLS")
+                selected[name] = schema
+            cursor = page.get("nextCursor")
+            if cursor is None:
+                break
+            if not isinstance(cursor, str) or not cursor or cursor in seen:
+                raise InputError("WEBULL_INCOMPLETE")
+            seen.add(cursor)
+            params = {"cursor": cursor}
+        else:
+            raise InputError("WEBULL_INCOMPLETE")
+        if len(selected) != len(TOOLS):
             raise InputError("WEBULL_CLOUD_TOOLS")
+        self._tools = selected
 
     def call(self, name, arguments):
         if name not in TOOLS or name not in self._tools:
@@ -376,9 +443,12 @@ class Cloud:
         if ident:
             props = schema.get("properties", {})
             param = next((key for key in ("account_id", "accountId") if key in props), None)
-            if not param:
+            if param:
+                args[param] = ident
+            elif schema.get("type") != "object" or props or "properties" not in schema:
+                # Only a declared no-argument tool may use the single authorized
+                # account implicitly. fetch() verifies that single account first.
                 raise InputError("WEBULL_CLOUD_SHAPE")
-            args[param] = ident
         if not set(schema.get("required", [])).issubset(args):
             raise InputError("WEBULL_CLOUD_SHAPE")
         return self.call(name, args)
@@ -386,6 +456,7 @@ class Cloud:
     def fetch(self):
         try:
             self.connect()
+            self._stage = "account_list"
             listing = self._read(TOOLS[0])
             if (
                 not isinstance(listing, list)
@@ -394,22 +465,21 @@ class Cloud:
             ):
                 raise InputError("WEBULL_CLOUD_ONE_ACCOUNT")
             record = _canonical(listing[0])
-            if (
-                record.get("account_type") != "CASH"
-                or str(
-                    record.get("region", record.get("regionId", record.get("region_id", "th")))
-                ).lower()
-                != "th"
+            regions = [record[key] for key in ("region", "region_id", "regionId") if key in record]
+            if record.get("account_type") != "CASH" or any(
+                str(value).lower() != "th" for value in regions
             ):
                 raise InputError("WEBULL_CASH_ONLY")
             ident = record.get("account_id")
             if not isinstance(ident, str) or not ident:
                 raise InputError("WEBULL_CLOUD_SHAPE")
+            self._stage = "balance"
             balance = _canonical(self._read(TOOLS[1], ident))
             if isinstance(balance.get("account_currency_assets"), list):
                 balance["account_currency_assets"] = [
                     _canonical(item) for item in balance["account_currency_assets"]
                 ]
+            self._stage = "positions"
             positions = self._read(TOOLS[2], ident)
             if isinstance(positions, list):
                 positions = [_canonical(item) for item in positions]
@@ -424,8 +494,14 @@ class Cloud:
             ):
                 raise InputError("WEBULL_ACCOUNT_MISMATCH")
             return balance, positions
+        except InputError as exc:
+            if not hasattr(exc, "stage"):
+                exc.stage = self._stage
+            raise
         except (ValueError, TypeError, KeyError, AttributeError, UnicodeError, RecursionError):
-            raise InputError("WEBULL_CLOUD_SHAPE") from None
+            exc = InputError("WEBULL_CLOUD_SHAPE")
+            exc.stage = self._stage
+            raise exc from None
         finally:
             self._token = None
             self._session = None

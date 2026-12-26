@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.1-rc.1
+
+- Consistent read-only scope validation at registration and grant time. Still requests only account:read and rejects write or unknown scopes.
+- Check an optional callback issuer and require a single cash account with no conflicting region markers. Accept tools declaring no parameters only after that account check.
+- Handle multi-line server-sent events and paged tool discovery. Detect incomplete responses and repeated cursors.
+- Add a sanitized error stage, plus offline tests covering OAuth, MCP transport and portfolio calculations. Production verification in both clients is still pending.
+
 ## 0.2.0
 
 - Added a separate offline `webull demo` for a synthetic 3,000 USD portfolio. An optional `--usd-thb 35` scenario gives 105,000 THB. The original cash-flow demo remains available as `demo`.

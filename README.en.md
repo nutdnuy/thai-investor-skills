@@ -1,6 +1,6 @@
 # Thai Investor Skills
 
-[ภาษาไทย](README.md) · [Interactive guide](https://nutdnuy.github.io/thai-investor-skills/) · [Webull setup](WEBULL.md) · [Release v0.2.0](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.0)
+[ภาษาไทย](README.md) · [Interactive guide](https://nutdnuy.github.io/thai-investor-skills/) · [Webull setup](WEBULL.md) · [Release v0.2.1-rc.1](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.1-rc.1)
 
 Use `thai-portfolio-review` in Codex or Claude Code to answer two questions.
 
@@ -11,7 +11,7 @@ Both demos work offline with Python 3.11+ and its standard library. Your AI clie
 
 ## Install in a fresh project
 
-1. Download [thai-portfolio-review-v0.2.0.zip](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/thai-portfolio-review-v0.2.0.zip) and [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.0/SHA256SUMS) into the same folder. Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Stop if verification fails.
+1. Download [thai-portfolio-review-v0.2.1-rc.1.zip](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.1-rc.1/thai-portfolio-review-v0.2.1-rc.1.zip) and [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/v0.2.1-rc.1/SHA256SUMS) into the same folder. Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Stop if verification fails.
 2. Extract the ZIP into the directory for your client. The archive includes the `thai-portfolio-review/` folder. Check for `thai-portfolio-review/SKILL.md` directly under the chosen directory.
 3. Start a new session in the project and send one of these prompts. Ask for the answer in English if needed.
 
@@ -31,7 +31,7 @@ python3 scripts/review.py webull demo --usd-thb 35 --json
 python3 scripts/review.py demo --json
 ```
 
-`doctor` checks the local installation. Expect `ready` and version `0.2.0`. Keep reports outside the installed folder. To upgrade, verify the new ZIP and extract it into a clean directory. To uninstall, remove the installed skill folder. Manage any broker authorizations separately.
+`doctor` checks the local installation. Expect `ready` and version `0.2.1-rc.1`. Keep reports outside the installed folder. To upgrade, verify the new ZIP and extract it into a clean directory. To uninstall, remove the installed skill folder. Manage any broker authorizations separately.
 
 ## Review one Webull Thailand cash account
 

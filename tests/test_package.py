@@ -60,7 +60,7 @@ class PackageTests(unittest.TestCase):
             path.write_bytes(b"private")
         archive = build(self.root)
         self.assertTrue(archive.is_file(), "Missing release ZIP")
-        self.assertEqual(archive.name, f"{SLUG}-v0.2.0.zip")
+        self.assertEqual(archive.name, f"{SLUG}-v0.2.1-rc.1.zip")
         with zipfile.ZipFile(archive) as packed:
             self.assertEqual(
                 sorted(packed.namelist()),

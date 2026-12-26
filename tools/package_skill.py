@@ -6,7 +6,7 @@ import re
 from zipfile import ZipFile, ZipInfo
 
 NAME = "thai-portfolio-review"
-VERSION = "0.2.0"
+VERSION = "0.2.1-rc.1"
 
 # Named files only. Extra portfolios, local notes and Python caches stay private.
 MEMBERS = (
