@@ -1,0 +1,36 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+
+  --qc-bg:#F4FAFA; --qc-surface:#fff; --qc-surface-subtle:#E6F6F7;
+  --qc-text:#06181C; --qc-text-secondary:#37555C; --qc-line-strong:#6F8B91;
+  --qc-primary:#097B89; --qc-primary-hover:#085F6E; --qc-primary-pressed:#074753;
+  --qc-lagoon:#0BA6AD; --qc-aqua:#85CED0; --qc-lagoon-100:#C7ECEE;
+  --qc-abyss:#06181C; --qc-deep-ocean:#09496D;
+  --qc-focus-ring:#2C46B8; --qc-focus-ring-on-dark:#96A2DC;
+  --container: 1440px; --gutter: clamp(24px, 4.5vw, 64px);
+  --space-panel: clamp(24px, 3.5vw, 56px); --gap-columns: 32px;
+  --section-gap-s: 80px; --section-gap: 120px; --section-gap-l: 144px;
+  --color-paper:var(--qc-bg); --color-paper-2:var(--qc-surface); --color-paper-3:var(--qc-surface-subtle);
+  --color-ink:var(--qc-abyss); --color-ink-2:var(--qc-text-secondary); --color-muted:var(--qc-text-secondary);
+  --color-rule:#BCD4D5; --color-dark-rule:#37555C;
+  --color-accent:var(--qc-primary); --color-accent-ink:var(--qc-surface); --color-focus:var(--qc-focus-ring);
+  --color-dark:var(--qc-abyss); --color-on-dark:var(--qc-bg); --color-dark-soft:#B8D5D8;
+  --color-highlight:#9ADDE0; --color-highlight-ink:var(--qc-primary-pressed);
+  --font-display:Anuphan,Inter,sans-serif;
+  --font-body:Inter,"IBM Plex Sans Thai Looped",sans-serif;
+  --font-outlier:"JetBrains Mono",Anuphan,monospace;
+  --font-ui:Inter,Anuphan,sans-serif;
+  --radius-card:12px; --radius-control:8px; --tracking-display:-0.02em;
+  --text-display:clamp(2.25rem,5.3vw,5.25rem);
+  --z-sticky-nav:300;
+}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Anuphan;src:url(fonts/anuphan.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Thai Looped";src:url(fonts/plex-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Thai Looped";src:url(fonts/plex-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}

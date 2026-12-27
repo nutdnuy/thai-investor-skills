@@ -5,123 +5,143 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'">
-  <title>Thai Investor Kit · สั่ง AI Agent เทรดด้วยภาษาไทย</title>
+  <title>Thai Investor Kit | สั่ง AI Agent เทรดด้วยภาษาไทย</title>
   <meta name="description" content="ดาวน์โหลดสกิลสำหรับ Codex และ Claude Code พร้อมวิธีติดตั้งและตัวอย่างจำลองคำสั่ง Limit ของ Webull Thailand, Settrade, Bitkub, InnovestX และ MT5">
   <link rel="preload" as="font" href="fonts/anuphan.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="wave-icon.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="kit.css">
   <script src="kit.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
 <header>
-  <nav class="wrap" aria-label="เมนูหลัก">
-    <a class="brand" href="./">Thai Investor <span>Kit</span></a>
-    <a href="#install">วิธีติดตั้ง</a>
+  <nav class="container" aria-label="เมนูหลัก">
+    <a class="brand" href="./"><img src="wave-icon.svg" width="32" height="32" alt="">Thai Investor Kit</a>
     <a href="#examples">ตัวอย่างคำสั่ง</a>
-    <a class="repo" href="https://github.com/nutdnuy/thai-investor-skills">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="#install">วิธีติดตั้ง</a>
+    <a class="release" href="https://github.com/nutdnuy/thai-investor-skills/releases/tag/kit-v0.1.0-beta.1">รุ่น 0.1.0 Beta 1</a>
+    <a class="repo" href="https://github.com/nutdnuy/thai-investor-skills">GitHub</a>
   </nav>
 </header>
 <main id="main">
-  <section class="intro" aria-labelledby="headline">
-    <div class="wrap split">
+  <section class="hero" aria-labelledby="headline">
+    <div class="container">
       <div class="pitch">
-        <a class="version" href="https://github.com/nutdnuy/thai-investor-skills/releases/tag/kit-v0.1.0-beta.1">Thai Investor Kit · 0.1.0 Beta 1</a>
-        <h1 id="headline">สั่ง AI Agent เทรด<br><span>ด้วยภาษาไทย</span></h1>
-        <p>ใช้ Codex หรือ Claude Code วางแผนเงินออม ดูพอร์ต และจำลองคำสั่งซื้อขายกับ 5 ผู้ให้บริการ เริ่มจากข้อมูลสมมติได้โดยไม่ใช้ API Key</p>
+        <div>
+          <h1 id="headline">สั่ง AI Agent เทรด <span>ด้วยภาษาไทย</span></h1>
+          <p class="lead">ใช้ Codex หรือ Claude Code วางแผนเงินออม ดูพอร์ต และจำลองคำสั่งกับ 5 ผู้ให้บริการ</p>
+        </div>
         <div class="actions">
           <a class="primary" href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/thai-investor-kit-v0.1.0-beta.1.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> ดาวน์โหลด ZIP</a>
-          <a class="secondary" href="#install">วิธีติดตั้ง <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="instructions" href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS">SHA256SUMS</a>
         </div>
-        <div class="meta">Python 3.11 ขึ้นไป <a href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS">SHA256SUMS</a></div>
       </div>
-      <figure class="preview" aria-label="ตัวอย่างบทสนทนาจำลอง">
-        <blockquote>จำลองซื้อ XYZ ผ่าน Webull<br>2 หุ้น ที่ราคาไม่เกินหุ้นละ 150 USD</blockquote>
-        <figcaption>
-          <div class="receipt-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z"/></svg> ผลจำลอง <span>Webull Thailand</span></div>
-          <strong>300.00 <small>USD</small></strong>
-          <div class="receipt-detail"><span>ซื้อ XYZ · Limit</span><span>2 × 150.00 USD</span></div>
-          <div class="receipt-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12l3 3 5-6"/></svg> ไม่รวมค่าธรรมเนียม · ไม่ส่งคำสั่งจริง</div>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="examples" class="area">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>ลองสั่งเทรดกับ 5 ผู้ให้บริการ</h2>
-          <p>เลือกผู้ให้บริการ แล้วคัดลอกคำสั่งไปวางในแชตหลังติดตั้ง ทุกคำสั่งใช้ราคาสมมติในโหมดจำลอง</p>
-        </div>
-        <div class="clients" role="group" aria-label="แอปที่ใช้" hidden>
+      <div id="examples" data-kind="product" aria-labelledby="try-title" role="region">
+        <h2 id="try-title" class="visually-hidden">ลองสั่งเทรดกับ 5 ผู้ให้บริการ</h2>
+        <div class="controls">
+          <div id="providers" aria-label="ผู้ให้บริการ" hidden>
+            <button id="pick-webull" aria-controls="example-webull" type="button"><span>Webull Thailand</span></button>
+            <button id="pick-settrade" aria-controls="example-settrade" type="button"><span>Settrade</span></button>
+            <button id="pick-bitkub" aria-controls="example-bitkub" type="button"><span>Bitkub</span></button>
+            <button id="pick-innovestx" aria-controls="example-innovestx" type="button"><span>InnovestX</span></button>
+            <button id="pick-mt5" aria-controls="example-mt5" type="button"><span>MetaTrader 5</span></button>
+          </div>
+          <label class="mobile-picker" hidden>เลือกผู้ให้บริการ
+            <select id="provider"></select>
+          </label>
+          <div class="clients" role="group" aria-label="แอปที่ใช้" hidden>
         <button type="button" data-client="codex" aria-pressed="true">Codex</button>
         <button type="button" data-client="claude" aria-pressed="false">Claude Code</button>
       </div>
-      </div>
-      <noscript><p>ตัวอย่างด้านล่างใช้ Codex สำหรับ Claude Code ให้เปลี่ยน <code>$thai-investor</code> เป็น <code>/thai-investor</code></p></noscript>
-      <div class="examples">
-        <div id="providers" aria-label="ผู้ให้บริการ" hidden>
-          <button id="pick-webull" aria-controls="example-webull" type="button"><span>Webull Thailand<small>หุ้นและ ETF สหรัฐฯ</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <button id="pick-settrade" aria-controls="example-settrade" type="button"><span>Settrade<small>หุ้นไทยและ TFEX</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <button id="pick-bitkub" aria-controls="example-bitkub" type="button"><span>Bitkub<small>คริปโต · งบซื้อเป็นบาท</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <button id="pick-innovestx" aria-controls="example-innovestx" type="button"><span>InnovestX<small>สินทรัพย์ดิจิทัล</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <button id="pick-mt5" aria-controls="example-mt5" type="button"><span>MetaTrader 5<small>MT5 · ปริมาณเป็น lot</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
-        <label class="mobile-picker" hidden>เลือกผู้ให้บริการ
-          <select id="provider"></select>
-        </label>
+        <noscript><p>ตัวอย่างใช้ Codex สำหรับ Claude Code ให้เปลี่ยน <code>$thai-investor</code> เป็น <code>/thai-investor</code></p></noscript>
         <div class="panels">
           <article id="example-webull">
-            <div class="context">Webull Thailand · Paper trading</div>
             <h3>ซื้อหุ้นสหรัฐฯ แบบระบุราคา</h3>
-            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองซื้อ XYZ ผ่าน Webull Thailand จำนวน 2 หุ้น ที่ราคา Limit 150 USD ต่อหุ้น ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
-            <div class="answer">ผลที่ควรได้ก่อนค่าธรรมเนียม <strong>2 หุ้น × 150 USD = 300 USD</strong></div>
-            <p>ใช้บัญชีเงินสดและจำนวนเต็มหุ้น คำสั่ง DAY มีผลในช่วงซื้อขายปกติของวันนั้น</p>
+            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองซื้อ XYZ ผ่าน Webull Thailand จำนวน 2 หุ้น ที่ราคา Limit 150 USD ต่อหุ้น ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
+            <div class="answer">
+              <div class="ticket-label">มูลค่าจำลองก่อนค่าธรรมเนียม</div>
+              <div class="total">300.00 <span>USD</span></div>
+              <dl>
+                <div><dt>คำสั่ง</dt><dd>ซื้อ XYZ</dd></div>
+                <div><dt>จำนวน</dt><dd>2 หุ้น</dd></div>
+                <div><dt>ราคา Limit</dt><dd>150.00 USD</dd></div>
+              </dl>
+            </div>
+            <div class="market-note"><p>ใช้บัญชีเงินสดและจำนวนเต็มหุ้น คำสั่ง <code>DAY</code> มีผลในช่วงซื้อขายปกติของวันนั้น</p></div>
           </article>
           <article id="example-settrade">
-            <div class="context">Settrade · Paper trading</div>
             <h3>ซื้อหุ้นไทยด้วยคำสั่ง Limit</h3>
-            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองซื้อหุ้น ABC ผ่าน Settrade ตลาดหุ้นไทย จำนวน 100 หุ้น ที่ราคา Limit 10 บาทต่อหุ้น ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
-            <div class="answer">ผลที่ควรได้ก่อนค่าธรรมเนียม <strong>100 หุ้น × 10 บาท = 1,000 บาท</strong></div>
-            <p>ระบุให้ชัดว่าเป็นหุ้นไทยหรือ TFEX ถ้าเป็นสัญญา TFEX ให้ระบุด้วยว่าจะเปิดหรือปิดสถานะ</p>
-            <details>
+            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองซื้อหุ้น ABC ผ่าน Settrade ตลาดหุ้นไทย จำนวน 100 หุ้น ที่ราคา Limit 10 บาทต่อหุ้น ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
+            <div class="answer">
+              <div class="ticket-label">มูลค่าจำลองก่อนค่าธรรมเนียม</div>
+              <div class="total">1,000 <span>บาท</span></div>
+              <dl>
+                <div><dt>คำสั่ง</dt><dd>ซื้อ ABC</dd></div>
+                <div><dt>จำนวน</dt><dd>100 หุ้น</dd></div>
+                <div><dt>ราคา Limit</dt><dd>10 บาท</dd></div>
+              </dl>
+            </div>
+            <div class="market-note"><p>เลือกตลาดหุ้นไทยหรือ TFEX ให้ชัดเจน หากซื้อขายสัญญา ให้ระบุว่าจะเปิดหรือปิดสถานะ</p><details>
               <summary>ดูตัวอย่างปิดสถานะ Long ใน TFEX</summary>
-              <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> สมมติว่ามีสถานะ Long ใน S50Z99 ให้จำลอง SELL เพื่อปิดสถานะ (CLOSE) ผ่าน Settrade TFEX จำนวน 1 สัญญา ราคา Limit 800 จุด ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
-              <p>ตรวจว่าระบุ SELL และ CLOSE ครบทั้งคู่ จำนวน 1 สัญญาไม่บอกมูลค่าความเสี่ยง</p>
-            </details>
+              <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> สมมติว่ามีสถานะ Long ใน S50Z99 ให้จำลอง SELL เพื่อปิดสถานะ (CLOSE) ผ่าน Settrade TFEX จำนวน 1 สัญญา ราคา Limit 800 จุด ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
+              <p>ตรวจว่าระบุ <code>SELL</code> และ <code>CLOSE</code> ครบทั้งคู่ จำนวน 1 สัญญาไม่บอกมูลค่าความเสี่ยง</p>
+            </details></div>
           </article>
           <article id="example-bitkub">
-            <div class="context">Bitkub · Paper trading</div>
             <h3>กำหนดงบซื้อ Bitcoin เป็นบาท</h3>
-            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองซื้อ BTC_THB ผ่าน Bitkub ด้วยงบ 500 บาท ที่ราคา Limit 2,000,000 บาทต่อ BTC ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
-            <div class="answer">ผลที่ควรได้ก่อนค่าธรรมเนียม <strong>งบซื้อ 500 บาท</strong></div>
-            <p>ฝั่งซื้อระบุจำนวนเงินบาท ฝั่งขายระบุจำนวนเหรียญ จำนวนที่ได้จริงขึ้นกับราคาจับคู่และค่าธรรมเนียม</p>
+            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองซื้อ BTC_THB ผ่าน Bitkub ด้วยงบ 500 บาท ที่ราคา Limit 2,000,000 บาทต่อ BTC ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
+            <div class="answer">
+              <div class="ticket-label">งบซื้อจำลองก่อนค่าธรรมเนียม</div>
+              <div class="total">500 <span>บาท</span></div>
+              <dl>
+                <div><dt>คำสั่ง</dt><dd>ซื้อ BTC_THB</dd></div>
+                <div><dt>งบซื้อ</dt><dd>500 บาท</dd></div>
+                <div><dt>ราคา Limit</dt><dd>2,000,000 บาท</dd></div>
+              </dl>
+            </div>
+            <div class="market-note"><p>ฝั่งซื้อระบุจำนวนเงินบาท ฝั่งขายระบุจำนวนเหรียญ จำนวนที่ได้จริงขึ้นกับราคาจับคู่และค่าธรรมเนียม</p></div>
           </article>
           <article id="example-innovestx">
-            <div class="context">InnovestX · Paper trading</div>
             <h3>ขาย Bitcoin ตามจำนวนเหรียญ</h3>
-            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองขาย BTC_THB ผ่าน InnovestX Digital Assets จำนวน 0.001 BTC ที่ราคา Limit 2,000,000 บาทต่อ BTC ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
-            <div class="answer">ผลที่ควรได้ก่อนค่าธรรมเนียม <strong>0.001 BTC × 2,000,000 บาท = 2,000 บาท</strong></div>
-            <p>ทั้งซื้อและขายใช้จำนวนเหรียญ คำสั่ง GTC อาจค้างอยู่จนกว่าจะจับคู่หรือถูกยกเลิก</p>
+            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองขาย BTC_THB ผ่าน InnovestX Digital Assets จำนวน 0.001 BTC ที่ราคา Limit 2,000,000 บาทต่อ BTC ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
+            <div class="answer">
+              <div class="ticket-label">มูลค่าจำลองก่อนค่าธรรมเนียม</div>
+              <div class="total">2,000 <span>บาท</span></div>
+              <dl>
+                <div><dt>คำสั่ง</dt><dd>ขาย BTC_THB</dd></div>
+                <div><dt>จำนวน</dt><dd>0.001 BTC</dd></div>
+                <div><dt>ราคา Limit</dt><dd>2,000,000 บาท</dd></div>
+              </dl>
+            </div>
+            <div class="market-note"><p>ทั้งซื้อและขายใช้จำนวนเหรียญ คำสั่ง <code>GTC</code> อาจค้างอยู่จนกว่าจะจับคู่หรือถูกยกเลิก</p></div>
           </article>
           <article id="example-mt5">
-            <div class="context">MetaTrader 5 · Paper trading</div>
             <h3>ตั้งคำสั่งรอซื้อ EURUSD</h3>
-            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองตั้งคำสั่ง BUY LIMIT สำหรับ EURUSD ผ่าน MT5 ขนาด 0.01 lot ที่ราคา 1.05 อายุ GTC ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
-            <div class="answer">ผลจำลอง <strong>ขนาดคำสั่ง 0.01 lot</strong></div>
-            <p>การเชื่อมบัญชีใช้เทอร์มินัล MT5 บน Windows 64 บิต ตรวจขนาดสัญญาและมาร์จินกับโบรกเกอร์ก่อนส่งจริง</p>
+            <div class="command"><p><code><span class="prefix">$</span>thai-investor</code> จำลองตั้งคำสั่ง BUY LIMIT สำหรับ EURUSD ผ่าน MT5 ขนาด 0.01 lot ที่ราคา 1.05 อายุ GTC ใช้โหมด paper เท่านั้น ห้ามเชื่อมบัญชีหรือส่งคำสั่งจริง</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
+            <div class="answer">
+              <div class="ticket-label">ขนาดคำสั่งจำลอง</div>
+              <div class="total">0.01 <span>lot</span></div>
+              <dl>
+                <div><dt>คำสั่ง</dt><dd>รอซื้อ EURUSD</dd></div>
+                <div><dt>อายุคำสั่ง</dt><dd>GTC</dd></div>
+                <div><dt>ราคา Limit</dt><dd>1.05</dd></div>
+              </dl>
+            </div>
+            <div class="market-note"><p>การเชื่อมบัญชีใช้เทอร์มินัล MT5 บน Windows 64 บิต ตรวจขนาดสัญญาและมาร์จินกับโบรกเกอร์ก่อนส่งจริง</p></div>
           </article>
         </div>
+        <div class="guide">คัดลอกคำสั่งไปวางในแชตหลังติดตั้ง ตัวอย่างใช้ราคาสมมติ ไม่ใช้ API Key และไม่ส่งคำสั่งจริง</div>
       </div>
     </div>
   </section>
-
-  <section id="install" class="area">
-    <div class="wrap">
+  <section id="install">
+    <div class="container">
       <div class="section-head">
-        <div><h2>ติดตั้ง Thai Investor Kit</h2>
+        <div><h2>ติดตั้ง <span>Thai Investor Kit</span></h2>
           <p>ใช้ Python 3.11 ขึ้นไป และเริ่มในโปรเจกต์ใหม่เพื่อเก็บสกิลเดิมไว้</p></div>
         <div class="clients" role="group" aria-label="แอปที่ใช้" hidden>
         <button type="button" data-client="codex" aria-pressed="true">Codex</button>
@@ -132,7 +152,7 @@
       <ol class="steps">
         <li>
           <h3>ดาวน์โหลดและตรวจไฟล์</h3>
-          <p>บันทึก <a href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/thai-investor-kit-v0.1.0-beta.1.zip">ไฟล์ ZIP</a> และ <a href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS">SHA256SUMS</a> ในโฟลเดอร์เดียวกัน ตรวจว่า SHA-256 ตรงกันก่อนแตกไฟล์</p>
+          <p>บันทึก <a href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/thai-investor-kit-v0.1.0-beta.1.zip">ไฟล์ ZIP</a> และ <a href="https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS"><code>SHA256SUMS</code></a> ในโฟลเดอร์เดียวกัน ตรวจว่า SHA-256 ตรงกันก่อนแตกไฟล์</p>
           <details><summary>วิธีตรวจ SHA-256</summary>
             <p>เปิด Terminal ในโฟลเดอร์ดาวน์โหลด แล้วรันคำสั่งตามระบบที่ใช้ ต้องเห็นผล OK ก่อนติดตั้ง</p>
             <p>macOS</p><pre><code>shasum -a 256 -c SHA256SUMS</code></pre>
@@ -154,16 +174,17 @@
         <li>
           <h3>เริ่มแชตใหม่ใน <span class="app">Codex</span></h3>
           <p>เปิดโปรเจกต์ที่ติดตั้งไว้ วางคำสั่งนี้ แล้วเลือกโบรกเกอร์หลัก หรือเลือก <code>none</code> เพื่อวางแผนก่อนเชื่อมบัญชี</p>
-          <div class="command compact"><p><code><span class="prefix">$</span>thai-investor</code> เริ่มต้น</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอก</span></button></div>
+          <div class="command compact"><p><code><span class="prefix">$</span>thai-investor</code> เริ่มต้น</p><button type="button" class="copy" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9z M15 5V3H3v12h2"/></svg><span role="status">คัดลอกคำสั่ง</span></button></div>
           <p class="hint">ถ้าอยากลองก่อนตั้งค่า พิมพ์ <code><span class="prefix">$</span>thai-investor demo</code></p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="wrap more">
+  <section class="safety">
+    <div class="container">
+    <h2>ก่อนเชื่อมบัญชีจริง</h2>
     <div>
-      <h2>ก่อนเชื่อมบัญชีจริง</h2>
       <p>รุ่น Beta ผ่านการทดสอบด้วยข้อมูลจำลอง ยังไม่ได้ยืนยันการส่งคำสั่งกับบัญชีจริง การส่งผ่าน API ต้องเปิดสิทธิ์ กำหนดเพดาน และยืนยันทีละรายการในเบราว์เซอร์</p>
       <p>อย่าส่ง API Key, PIN หรือเลขบัญชีเข้าแชต ถ้าไม่ทราบผลคำสั่ง ให้ตรวจประวัติกับโบรกเกอร์ก่อน ห้ามส่งซ้ำ</p>
       <details>
@@ -174,18 +195,25 @@
           <li>ตรวจใบคำสั่งก่อนยืนยันในแชตและเบราว์เซอร์ด้วยตนเอง ตรวจผลกับผู้ให้บริการอีกครั้ง เพราะการรับคำสั่งยังไม่ยืนยันว่าจับคู่แล้ว</li>
         </ol>
       </details>
-      <a href="https://github.com/nutdnuy/thai-investor-skills/blob/kit-v0.1.0-beta.1/skills/thai-investor/references/brokers.md">อ่านวิธีเชื่อม API ทั้ง 5 เจ้า <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a href="https://github.com/nutdnuy/thai-investor-skills/blob/kit-v0.1.0-beta.1/skills/thai-investor/references/brokers.md">อ่านวิธีเชื่อม API ทั้ง 5 เจ้า</a>
     </div>
+    </div>
+  </section>
+  <section class="demo">
+    <div class="container">
     <div>
       <h2>ลองดูพอร์ตในเบราว์เซอร์</h2>
       <p>สกิลอ่านพอร์ตมาพร้อม ZIP เปิดเดโมจากข้อมูลสมมติได้โดยไม่ต้องลงโปรแกรมหรือล็อกอิน</p>
+    </div>
+    <div class="choices">
       <a href="review.html#webull">ดูพอร์ต Webull 3,000 USD</a>
       <a href="review.html#demo">แยกเงินฝากออกจากผลพอร์ต</a>
       <a href="review.html#csv">ดูตัวอย่างไฟล์ CSV</a>
     </div>
+    </div>
   </section>
 </main>
-<footer><div class="wrap">
+<footer><div class="container">
   <strong>Thai Investor Kit</strong>
   <div><a href="https://github.com/nutdnuy/thai-investor-skills/releases/tag/kit-v0.1.0-beta.1">Release 0.1.0 Beta 1</a><a href="https://github.com/nutdnuy/thai-investor-skills/blob/main/SECURITY.md">ความปลอดภัย</a><a href="https://github.com/nutdnuy/thai-investor-skills">GitHub</a></div>
   <p>เนื้อหานี้จัดทำเพื่อการศึกษาและวิจัยเชิงปริมาณ ไม่ใช่คำแนะนำการลงทุน ผลทดสอบย้อนหลังไม่รับประกันผลตอบแทนในอนาคต ผู้ลงทุนควรศึกษาความเสี่ยงก่อนตัดสินใจ</p>

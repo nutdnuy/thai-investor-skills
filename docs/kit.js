@@ -12,6 +12,7 @@ const labels = new Map();
 const timers = new Map();
 function clearFeedback(button) {
   clearTimeout(timers.get(button));
+  button.removeAttribute('data-state');
   button.querySelector('span').textContent = labels.get(button);
 }
 
@@ -35,12 +36,17 @@ document.querySelectorAll('.copy').forEach(button => {
     const prompt = button.previousElementSibling;
     const text = prompt.textContent;
     clearFeedback(button);
+    if (button.hasAttribute('aria-busy')) return;
+    button.setAttribute('aria-busy', 'true');
     try {
       await navigator.clipboard.writeText(text);
       if (prompt.textContent !== text) return;
+      button.dataset.state = 'success';
       status.textContent = 'คัดลอกแล้ว';
       timers.set(button, setTimeout(() => clearFeedback(button), 2000));
     } catch {
+      if (prompt.textContent !== text) return;
+      button.dataset.state = 'error';
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(prompt);
@@ -48,6 +54,8 @@ document.querySelectorAll('.copy').forEach(button => {
       selection.addRange(range);
       status.textContent = 'กดคัดลอกเอง';
       timers.set(button, setTimeout(() => clearFeedback(button), 4000));
+    } finally {
+      button.removeAttribute("aria-busy");
     }
   });
 });
@@ -56,7 +64,7 @@ const picker = document.querySelector('#providers');
 const tabs = [...picker.querySelectorAll('button')];
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 picker.setAttribute('role', 'tablist');
-picker.setAttribute('aria-orientation', 'vertical');
+picker.setAttribute('aria-orientation', 'horizontal');
 const mobile = document.querySelector('#provider');
 tabs.forEach(tab => mobile.add(new Option(tab.querySelector('span').firstChild.textContent)));
 mobile.addEventListener('change', () => choose(mobile.selectedIndex));
