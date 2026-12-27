@@ -1,5 +1,96 @@
 # Thai Investor Skills
 
+**[ดาวน์โหลด Thai Investor Kit 0.1.0 Beta 1 (.zip)](https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/thai-investor-kit-v0.1.0-beta.1.zip)** · [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS) · [รายละเอียด Release](https://github.com/nutdnuy/thai-investor-skills/releases/tag/kit-v0.1.0-beta.1) · [English](README.en.md)
+
+ใช้ AI ช่วยวางแผนเงินออม ดูพอร์ต และลองซื้อขายใน Codex หรือ Claude Code ได้ตั้งแต่ครั้งแรก เริ่มด้วยโหมดจำลองโดยไม่ต้องมีบัญชีหรือ API Key
+
+**เลือกสกิลตามงานที่อยากให้ AI ช่วย**
+
+| สกิล | ใช้ทำอะไร | เริ่มต้น |
+|---|---|---|
+| `thai-investor` · รุ่นทดสอบ | ตั้งเป้าหมาย บันทึกเงินออม ดูบัญชี จำลองและส่งคำสั่ง Limit หลังยืนยัน | [ติดตั้งชุดใหม่](#investor-kit) |
+| `thai-portfolio-review` · อ่านอย่างเดียว | ดูพอร์ต Webull หรือวิเคราะห์ไฟล์ CSV แยกเงินเติมออกจากการเปลี่ยนแปลงของพอร์ต | [ติดตั้งเฉพาะตัวอ่าน](#review-only) |
+
+<a id="investor-kit"></a>
+
+## เริ่มใช้ AI ช่วยลงทุน
+
+`thai-investor` รองรับ Webull Thailand, Settrade หุ้นไทยและ TFEX, Bitkub, InnovestX Digital Assets และ MT5 ในขอบเขตที่ระบุใน [คู่มือเชื่อม API](skills/thai-investor/references/brokers.md) คำสั่งเริ่มต้นเป็นการจำลองในเครื่อง การส่งจริงต้องเปิดสิทธิ์เฉพาะผู้ให้บริการ กำหนดเพดาน และยืนยันทีละรายการในเบราว์เซอร์
+
+**สถานะ 0.1.0-beta.1** ทดสอบด้วยข้อมูลสมมติ ยังไม่ได้ยืนยันการส่งจริงกับบัญชีโบรกเกอร์ [ขอบเขตการทดสอบ](TESTING.md) · [ข้อมูลที่เก็บในเครื่อง](SECURITY.md)
+
+### ติดตั้งจาก ZIP
+
+1. เตรียม Python 3.11 ขึ้นไป และเปิดโฟลเดอร์โปรเจกต์ใหม่ ดาวน์โหลด [ไฟล์ thai-investor-kit-v0.1.0-beta.1.zip](https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/thai-investor-kit-v0.1.0-beta.1.zip) และ [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS) ไว้ในโฟลเดอร์นั้น
+2. ตรวจ SHA-256 ตามวิธีด้านล่าง แล้วแตก ZIP ให้โฟลเดอร์ `thai-investor` และ `thai-portfolio-review` อยู่ข้างกันในตำแหน่งของแอปที่เลือก
+3. เปิดโปรเจกต์ในแอป เริ่มแชตใหม่ แล้วพิมพ์คำสั่งในตาราง เลือกโบรกเกอร์หลัก หรือ `none` เพื่อเริ่มวางแผนโดยยังไม่เชื่อมบัญชี
+
+| แอป | แตก ZIP ลงใน | เริ่มตั้งค่า | ลองก่อนตั้งค่า |
+|---|---|---|---|
+| Codex | `.agents/skills/` | `$thai-investor เริ่มต้น` | `$thai-investor demo` |
+| Claude Code | `.claude/skills/` | `/thai-investor เริ่มต้น` | `/thai-investor demo` |
+
+ลอง `demo` แล้วควรเห็นคำสั่งจำลองซื้อ US-DEMO 2 หุ้น ที่ราคา 150 USD ต่อหุ้น รวม 300 USD ก่อนค่าธรรมเนียม ไม่มีการส่งคำสั่งไปที่โบรกเกอร์
+
+<details>
+<summary>ตรวจไฟล์และติดตั้งบน macOS หรือ Linux</summary>
+
+ตัวอย่างนี้ใช้ Codex หากใช้ Claude Code เปลี่ยน `.agents` เป็น `.claude` ทั้งสองบรรทัด บน Linux ใช้ `sha256sum -c SHA256SUMS` ได้ ดำเนินการต่อเมื่อผลตรวจเป็น `OK` เท่านั้น
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+```sh
+mkdir -p .agents/skills
+unzip -n thai-investor-kit-v0.1.0-beta.1.zip -d .agents/skills
+```
+
+</details>
+
+<details>
+<summary>ตรวจไฟล์และติดตั้งบน Windows ด้วย PowerShell</summary>
+
+สำหรับ Claude Code เปลี่ยน `.agents` เป็น `.claude` ก่อนรัน
+
+```powershell
+$zip = 'thai-investor-kit-v0.1.0-beta.1.zip'
+$expected = ((Get-Content .\SHA256SUMS -Raw) -split '\s+')[0]
+if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA-256 mismatch' }
+Expand-Archive -LiteralPath $zip -DestinationPath .agents\skills
+```
+
+</details>
+
+<details>
+<summary>ติดตั้งจากซอร์สโค้ดและเลือกโบรกเกอร์ตอนติดตั้ง</summary>
+
+หากโคลน repo แล้ว ให้เลือกเพียงหนึ่งคำสั่งด้านล่างจากโฟลเดอร์ repo เปลี่ยน `my-investing-project` เป็นโฟลเดอร์ปลายทาง บน Windows ใช้ `py -3.11` แทน `python3.11`
+
+```sh
+python3.11 tools/install_kit.py --client codex --project my-investing-project
+python3.11 tools/install_kit.py --client claude --project my-investing-project
+```
+
+ตัวติดตั้งจะถามโบรกเกอร์หลัก เลือก `none` เพื่อวางแผนอย่างเดียว หรือกด Enter เพื่อเลือกในแชต ตัวติดตั้งจะหยุดหากพบสกิลชื่อเดิมในปลายทาง
+
+</details>
+
+### ลองคุยกับ Agent
+
+| งาน | ตัวอย่างคำขอ |
+|---|---|
+| วางแผน | “อยากเก็บเงินดาวน์บ้าน 500,000 บาทใน 3 ปี มีแล้ว 100,000 บาท เติมเดือนละ 10,000 บาท จะขาดเท่าไร” |
+| ตรวจการเชื่อมต่อ | “เช็กว่า Settrade ขาดการตั้งค่าอะไรบ้าง ยังไม่ต้องอ่านบัญชี” |
+| ฝึกส่งคำสั่ง | “จำลองซื้อ BTC_THB ที่ Bitkub ด้วยงบ 500 บาท ราคา Limit 2,000,000 บาท ห้ามส่งจริง” |
+| ทบทวน | “ดูบันทึกเดือนล่าสุด แยกรายการจำลองกับรายการที่ยืนยันผลแล้ว” |
+
+ตัวอย่างราคาและจำนวนใช้สาธิตเท่านั้น `demo` ใช้ได้โดยไม่มีบัญชี ข้อมูลแผนและประวัติที่บันทึกอยู่ใน `~/.thai-investor/` ร่วมกันทุกโปรเจกต์ของผู้ใช้ในเครื่อง ข้อมูลที่ Agent อ่านอาจถูกส่งให้ผู้ให้บริการโมเดล อย่าส่งคีย์หรือ PIN ในแชต
+
+<a id="review-only"></a>
+
+## ติดตั้งเฉพาะสกิลอ่านพอร์ต
+
 **ดูพอร์ต Webull Thailand ใน Codex และ Claude Code โดยไม่ต้องส่งออก CSV**
 
 `thai-portfolio-review` แยกเงินสดกับหุ้นและ ETF สหรัฐฯ คำนวณสัดส่วนรายสกุลเงิน และบอกว่าหลักทรัพย์ตัวใหญ่ที่สุดมีน้ำหนักเท่าไร ใช้กับบัญชีเงินสดครั้งละหนึ่งบัญชี ตัวเชื่อมนี้ไม่มีคำสั่งซื้อขายหรือแก้ไขบัญชี

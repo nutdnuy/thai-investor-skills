@@ -1,5 +1,11 @@
 # Changes
 
+## [Thai Investor Kit 0.1.0-beta.1](https://github.com/nutdnuy/thai-investor-skills/releases/tag/kit-v0.1.0-beta.1) · 2026-12-27
+
+- Added a separate `thai-investor` skill, guided project install, savings plan, checkpoints, broker reads, paper trades and order journal. Kept the existing review-only skill and ZIP unchanged.
+- Added limited, opt-in order adapters for Webull Thailand, Settrade, Bitkub, InnovestX Digital Assets and MetaTrader 5. Remote tickets require an account binding, per-order ceiling and local browser approval. Uncertain submissions block additional orders pending reconciliation.
+- Added reproducible two-skill packaging, offline provider contract tests and installation checks. Live execution remains unverified.
+
 ## 0.2.1-rc.1
 
 - Consistent read-only scope validation at registration and grant time. Still requests only account:read and rejects write or unknown scopes.

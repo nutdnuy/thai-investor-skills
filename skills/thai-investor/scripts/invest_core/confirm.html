@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตรวจคำสั่งก่อนส่ง · Thai Investor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4FAFA;color:#06181C;font:400 16px/1.7 Inter,Anuphan,sans-serif}
+main{max-width:620px;margin:clamp(16px,6vh,64px) auto;padding:0 20px}
+h1{font:700 36px/1.2 Anuphan,sans-serif;overflow-wrap:anywhere;margin:12px 0 8px}
+p,dl,dd{margin:0}
+.info{color:#37555C}
+.data{margin:24px 0;background:white;border-radius:8px;padding:20px 24px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px}
+dt{color:#37555C}
+dd{text-align:right;overflow-wrap:anywhere}
+strong{font:700 29px/1.4 Inter,Anuphan,sans-serif;overflow-wrap:anywhere;display:block}
+b,dd,strong{font-variant-numeric:tabular-nums}
+.price{padding:16px 24px;background:#E6F6F7;margin:20px -24px -20px;border-radius:0 0 8px 8px}
+.route{display:inline-block;padding:4px 12px;color:#8A6500;background:#FBF2D6;border-radius:4px;font-weight:700}
+label{display:block;margin:20px 0 8px}
+input,button{height:44px;font:inherit;border-radius:4px}
+input{display:block;width:100%;border:1px solid #6F8B91;padding:0 12px}
+input:hover{border-color:#37555C}
+.actions{display:flex;gap:12px;margin-top:24px}
+button{cursor:pointer;padding:0 16px;border:2px solid #097B89;border-radius:8px;background:#097B89;color:white;font:700 16px Anuphan,sans-serif;min-width:88px}
+button:hover{background:#085F6E;border-color:#085F6E}
+button:active{background:#074753}
+.cancel{background:white;color:#097B89}
+.cancel:hover{background:#E6F6F7;color:#085F6E}
+:focus-visible{outline:2px solid #2C46B8;outline-offset:2px}
+small{display:block;color:#37555C;margin-top:4px;font-size:14px}
+@media(max-width:599px){.actions{flex-direction:column}dl{grid-template-columns:auto 1fr}.data{padding:16px}.price{margin:16px -16px -16px;padding:16px}}
+</style>
+<main>
+<p class="route">{{route}}</p>
+<h1>{{side}} {{symbol}} {{position}}</h1>
+<p class="info">{{broker}} · {{market}} · รหัสอ้างอิงบัญชี <b>{{account}}</b></p>
+<section class="data" aria-label="รายละเอียดคำสั่ง">
+<dl>
+<dt>{{quantity_label}}</dt><dd>{{quantity}} {{unit}}</dd>
+<dt>ราคา Limit</dt><dd>{{price}} {{currency}}</dd>
+<dt>อายุคำสั่ง</dt><dd>{{duration}}</dd>
+</dl>
+<div class="price">{{measure_label}}<strong>{{measure}} {{measure_unit}}</strong></div>
+</section>
+<p class="info">{{warning}}</p>
+<form method="post" autocomplete="off">
+<input type="hidden" name="token" value="{{token}}">
+<label for="symbol">พิมพ์ <b>{{symbol}}</b> เพื่อยืนยันรายการนี้</label>
+<input name="symbol" id="symbol" required spellcheck="false" autocapitalize="off" aria-describedby="help">
+<small id="help">พิมพ์ให้ตรงทุกตัว หากพิมพ์ผิดหรือเกินเวลา ระบบจะยกเลิกการส่ง</small>
+<div class="actions">
+<button name="decision" value="approve">{{route}}</button>
+<button class="cancel" name="decision" value="cancel" formnovalidate>ยกเลิก</button>
+</div>
+</form>
+</main>
+</html>
