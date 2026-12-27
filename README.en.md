@@ -2,9 +2,17 @@
 
 ## Thai Investor kit · 0.1.0-beta.1
 
+**[Download both skills (.zip)](https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/thai-investor-kit-v0.1.0-beta.1.zip)** · [SHA256SUMS](https://github.com/nutdnuy/thai-investor-skills/releases/download/kit-v0.1.0-beta.1/SHA256SUMS) · [Release notes](https://github.com/nutdnuy/thai-investor-skills/releases/tag/kit-v0.1.0-beta.1) · [ภาษาไทย](README.md)
+
 The optional `thai-investor` skill guides first-time setup, a savings goal, monthly checkpoints, portfolio reads, paper orders and a local journal. It supports individually confirmed limit orders through Webull Thailand, Settrade equity and TFEX, Bitkub, InnovestX Digital Assets and MetaTrader 5. See the [provider and unit guide](skills/thai-investor/references/brokers.md) and [privacy boundaries](SECURITY.md). Broker calls have synthetic contract tests only. End-to-end live trading remains unverified.
 
-From this checkout, run `python3.11 tools/install_kit.py --client codex --project my-investing-project`. Substitute `claude` for Claude Code. Select a broker or `none` to plan without one. Open the destination project in a fresh session and use `$thai-investor start` or `/thai-investor start`. Alternatively run `python3.11 tools/package_kit.py`, verify the checksum in `dist/kit` and extract both skill folders together into the appropriate project directory below.
+### Install the ZIP
+
+1. Use Python 3.11+ and a new project. Download the ZIP and checksum above into the same directory. Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. On Windows compare `Get-FileHash .\thai-investor-kit-v0.1.0-beta.1.zip -Algorithm SHA256` with `SHA256SUMS`. Stop on any mismatch.
+2. Extract the two folders side by side under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Check that `thai-investor/SKILL.md` is directly under the chosen skills directory.
+3. Open a fresh project session and send `$thai-investor start` in Codex or `/thai-investor start` in Claude Code. Choose `none` to plan without a broker, or replace `start` with `demo` to simulate an order before setup.
+
+If installing from a checkout, run `python3.11 tools/install_kit.py --client codex --project my-investing-project`. Substitute `claude` for Claude Code.
 
 Paper is the default. Remote submission requires a provider-specific environment opt-in, a per-order ceiling and a local browser decision for each ticket. Never paste a key or PIN into chat. The plan and journal in `~/.thai-investor/` are shared across projects for one OS user. The prior review-only ZIP and commands below remain independent.
 
