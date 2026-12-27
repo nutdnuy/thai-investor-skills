@@ -1,5 +1,15 @@
 # Verification and repeatable onboarding
 
+## GitHub Pages · Thai Investor Kit
+
+The [download and installation guide](https://nutdnuy.github.io/thai-investor-skills/) is served from `main/docs`. It never sends orders or reads an account. The older read-only walkthrough is available in `docs/review.html`. Published Webull and CSV bookmarks still open it when JavaScript is enabled.
+
+To check a release, serve `docs` locally and verify the following.
+
+1. Follow the ZIP and checksum links from the page. Compare the archive against the tagged release, then run the bundled offline demos with a temporary home directory.
+2. Switch between Codex and Claude Code in either section. Check the other section, installation paths and copied prompt prefixes. Review all five providers and the additional Settrade TFEX example. Use only paper tickets to compare figures with the packaged guide.
+3. Test keyboard navigation on desktop, the mobile provider selector and a direct link such as `#example-mt5`. Disable JavaScript and verify that all prompts and the ZIP link remain accessible. Check the old `#webull` and `#csv` routes with JavaScript enabled.
+
 ## Thai Investor kit 0.1.0-beta.1
 
 Run `python3.11 -m unittest discover` and `python3.11 tools/package_kit.py` from the checkout. The loopback tests need permission to bind a local ephemeral port. No broker key, vendor installation or real trade is required.

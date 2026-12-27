@@ -4,6 +4,8 @@
 
 ใช้ AI ช่วยวางแผนเงินออม ดูพอร์ต และลองซื้อขายใน Codex หรือ Claude Code ได้ตั้งแต่ครั้งแรก เริ่มด้วยโหมดจำลองโดยไม่ต้องมีบัญชีหรือ API Key
 
+[คู่มือติดตั้งบนเว็บ](https://nutdnuy.github.io/thai-investor-skills/#install) · [คัดลอกตัวอย่างคำสั่งทั้ง 5 เจ้า](https://nutdnuy.github.io/thai-investor-skills/#examples)
+
 **เลือกสกิลตามงานที่อยากให้ AI ช่วย**
 
 | สกิล | ใช้ทำอะไร | เริ่มต้น |

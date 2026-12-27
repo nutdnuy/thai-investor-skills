@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="water" x1="0" x2="1" y1=".6" y2=".4">
+      <stop stop-color="#F4FAFA"/><stop offset=".15" stop-color="#C7ECEE"/>
+      <stop offset=".55" stop-color="#85CED0"/><stop offset=".9" stop-color="#0BA6AD"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#85CED0" stop-opacity="0"/><stop offset=".3" stop-color="#0BA6AD"/>
+      <stop offset=".62" stop-color="#0BA6AD"/><stop offset="1" stop-color="#85CED0"/>
+    </linearGradient>
+    <path id="level" d="M0 250 C210 250 194 570 436 384 S682 -76 980 142"/>
+    <g id="ripple">
+      <use href="#level"/><use href="#level" y="12"/><use href="#level" y="24"/>
+      <use href="#level" y="36"/><use href="#level" y="48"/>
+    </g>
+  </defs>
+  <path fill="url(#water)" d="M0 284 C210 284 194 604 436 418 S682 -42 980 176 V440 C630 175 464 714 268 566 S113 360 0 352Z"/>
+  <g stroke="url(#fade)" stroke-width="1.2" opacity=".65">
+    <use href="#ripple" y="-74"/><use href="#ripple" y="-14"/>
+    <use href="#ripple" y="46"/><use href="#ripple" y="106"/>
+    <use href="#ripple" y="166"/>
+  </g>
+  <g stroke="#F4FAFA" opacity=".58">
+    <use href="#ripple" transform="translate(130 56) scale(.88 1)"/>
+    <use href="#ripple" transform="translate(130 116) scale(.88 1)"/>
+  </g>
+</svg>

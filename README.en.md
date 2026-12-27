@@ -6,6 +6,8 @@
 
 The optional `thai-investor` skill guides first-time setup, a savings goal, monthly checkpoints, portfolio reads, paper orders and a local journal. It supports individually confirmed limit orders through Webull Thailand, Settrade equity and TFEX, Bitkub, InnovestX Digital Assets and MetaTrader 5. See the [provider and unit guide](skills/thai-investor/references/brokers.md) and [privacy boundaries](SECURITY.md). Broker calls have synthetic contract tests only. End-to-end live trading remains unverified.
 
+[Installation guide](https://nutdnuy.github.io/thai-investor-skills/#install) · [Copy paper trading prompts for all five providers](https://nutdnuy.github.io/thai-investor-skills/#examples)
+
 ### Install the ZIP
 
 1. Use Python 3.11+ and a new project. Download the ZIP and checksum above into the same directory. Run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. On Windows compare `Get-FileHash .\thai-investor-kit-v0.1.0-beta.1.zip -Algorithm SHA256` with `SHA256SUMS`. Stop on any mismatch.
