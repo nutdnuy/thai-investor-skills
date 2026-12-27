@@ -26,10 +26,13 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Run the test suite
         run: python -m unittest discover -v
-      - name: Build and check the ZIP
+      - name: Build and check both ZIPs
         run: |
           python tools/package_skill.py
+          python tools/package_kit.py
           cd dist
+          sha256sum --check SHA256SUMS
+          cd kit
           sha256sum --check SHA256SUMS
       - name: Check installed version and offline demos in both project layouts
         run: |
@@ -39,11 +42,13 @@ jobs:
           import sys
           import tempfile
           import zipfile
+          from itertools import product
           from pathlib import Path
 
           version = "0.2.1-rc.1"
-          archive = Path("dist") / f"thai-portfolio-review-v{version}.zip"
-          for client in (".agents", ".claude"):
+          review = Path("dist") / f"thai-portfolio-review-v{version}.zip"
+          kit = Path("dist/kit/thai-investor-kit-v0.1.0-beta.1.zip")
+          for client, archive in product((".agents", ".claude"), (review, kit)):
               with tempfile.TemporaryDirectory(prefix="พอร์ต ตัวอย่าง ") as workspace:
                   target = Path(workspace) / client / "skills"
                   with zipfile.ZipFile(archive) as package:
@@ -68,5 +73,16 @@ jobs:
                   assert webull["status"] == "complete"
                   scenario = run("webull", "demo", "--usd-thb", "35")
                   assert scenario["total"] == "105000.00"
-                  print(f"PASS {client}/skills")
+                  invest = target / "thai-investor"
+                  if archive == kit:
+                      assert (invest / "SKILL.md").is_file()
+                      for command, expected in (("start", "onboarding"), ("demo", "simulated")):
+                          output = subprocess.check_output(
+                              [sys.executable, "-B", str(invest / "scripts/invest.py"), command],
+                              cwd=workspace, env={"HOME": workspace}, timeout=15,
+                          )
+                          assert json.loads(output)["status"] == expected
+                  else:
+                      assert not invest.exists()
+                  print(f"PASS {client}/skills {archive.name}")
           PY

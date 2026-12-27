@@ -1,5 +1,18 @@
 # Data and security
 
+## Opt-in Thai Investor kit
+
+The `thai-investor` beta can place financial orders. The original `thai-portfolio-review` ZIP does not include it. See [configuration and recovery](skills/thai-investor/references/brokers.md).
+
+- The kit defaults to local simulation. `check` examines only local readiness. `portfolio --confirm-read` contacts a provider, even with `--check-only`. Use the minimum scope needed and keep trading disabled until needed. Never grant withdrawal or transfer rights.
+- `~/.thai-investor/journey.db` is an unencrypted SQLite file shared by this OS user across clients and projects. It contains the provider choice, goals, checkpoints, order details, pseudonymous account references and outcomes. POSIX requests mode 0700 for the directory and 0600 for the file. Use private Windows ACLs, protect backups and remove the folder separately when no longer needed. Do not sync the database or store it in a project.
+- Keep keys outside prompts, files in Git, logs and command arguments. Environment variables are visible to the process and can be accessible to other tools. Webull's CLI uses local credentials and account IDs in process arguments. Settrade's SDK runs in a disposable home, checks its version and may contact a time server. MT5 may start the last local terminal. Verify that it is logged into the intended account.
+- `preview` stores an expiring ticket. `submit` validates route, account binding and amount again. Remote submission requires an environment opt-in and a per-ticket limit. These are not daily exposure controls. A loopback page displays that ticket for up to two minutes. Only a matching form POST with the typed symbol, nonce and expected origin can approve it. The browser may retain the URL. The program never sends the approval URL to stdout. Decline unexpected prompts.
+- Never authorize unattended trading. An agent with arbitrary shell, code-edit or browser privileges can bypass application-level controls. Use a trusted, restricted client or submit from a separate private terminal. Keep independent limits at the broker. Approval does not verify available cash, margin, pricing, suitability, or execution.
+- The wrapper does not retry an uncertain order. Vendor software controls its own authentication and transport, including possible Webull reauthentication after an invalid token. Check broker history after any interruption. The journal blocks remote submissions while a result is uncertain. Record the verified outcome before proceeding. An acknowledged order can still be open, rejected later or partially filled.
+
+## Review-only releases
+
 This policy covers the 0.2 release line of [Thai Investor Skills](README.en.md). The [Thai guide](README.md), [Webull instructions](WEBULL.md) and [test record](TESTING.md) describe setup and verification. Real-account access remains unverified. A completed sign-in alone does not demonstrate that a portfolio was retrieved.
 
 ## Choose what to disclose

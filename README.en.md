@@ -1,5 +1,15 @@
 # Thai Investor Skills
 
+## Thai Investor kit · 0.1.0-beta.1
+
+The optional `thai-investor` skill guides first-time setup, a savings goal, monthly checkpoints, portfolio reads, paper orders and a local journal. It supports individually confirmed limit orders through Webull Thailand, Settrade equity and TFEX, Bitkub, InnovestX Digital Assets and MetaTrader 5. See the [provider and unit guide](skills/thai-investor/references/brokers.md) and [privacy boundaries](SECURITY.md). Broker calls have synthetic contract tests only. End-to-end live trading remains unverified.
+
+From this checkout, run `python3.11 tools/install_kit.py --client codex --project my-investing-project`. Substitute `claude` for Claude Code. Select a broker or `none` to plan without one. Open the destination project in a fresh session and use `$thai-investor start` or `/thai-investor start`. Alternatively run `python3.11 tools/package_kit.py`, verify the checksum in `dist/kit` and extract both skill folders together into the appropriate project directory below.
+
+Paper is the default. Remote submission requires a provider-specific environment opt-in, a per-order ceiling and a local browser decision for each ticket. Never paste a key or PIN into chat. The plan and journal in `~/.thai-investor/` are shared across projects for one OS user. The prior review-only ZIP and commands below remain independent.
+
+## Thai Portfolio Review
+
 [ภาษาไทย](README.md) · [Interactive guide](https://nutdnuy.github.io/thai-investor-skills/) · [Webull setup](WEBULL.md) · [Release v0.2.1-rc.1](https://github.com/nutdnuy/thai-investor-skills/releases/tag/v0.2.1-rc.1)
 
 Use `thai-portfolio-review` in Codex or Claude Code to answer two questions.

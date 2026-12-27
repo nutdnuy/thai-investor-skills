@@ -1,5 +1,15 @@
 # Verification and repeatable onboarding
 
+## Thai Investor kit 0.1.0-beta.1
+
+Run `python3.11 -m unittest discover` and `python3.11 tools/package_kit.py` from the checkout. The loopback tests need permission to bind a local ephemeral port. No broker key, vendor installation or real trade is required.
+
+- Local macOS verification with Python 3.11 and 3.14 covered clean Codex and Claude Code project layouts, both ZIPs and checksums, the five paper routes and goal calculations. The installer refuses to overwrite existing skills. Client layout tests invoke the scripts directly, not a live AI session.
+- Mocked SDK, CLI and HTTPS responses exercise authentication inputs, unit conversion, order rejection, account and route mismatches, redaction and timeouts. Local HTTP tests cover origin, nonce, cancellation and exact symbol entry. Headless Chrome exercised a synthetic loopback confirmation and cancellation. No connected account was used.
+- Still unverified for this new kit: real broker eligibility, provider sandbox responses, Windows terminal integration, production reads, placement and fills. Do not test connectivity by submitting an order. Begin with `check` and use `portfolio --confirm-read --check-only` only with the owner's approval. Verify platform-specific requirements in the [guide](skills/thai-investor/references/brokers.md).
+
+## Review-only history
+
 ## 0.2.1-rc.1 · Webull Thailand
 
 The Webull connector is a read-only snapshot tool. The [walkthrough](https://nutdnuy.github.io/thai-investor-skills/#webull) is synthetic. Authentication, provider access, and a successful portfolio calculation are separate checks.
