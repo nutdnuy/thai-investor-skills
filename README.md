@@ -17,7 +17,21 @@
 
 ## เริ่มใช้ AI ช่วยลงทุน
 
-`thai-investor` รองรับ Webull Thailand, Settrade หุ้นไทยและ TFEX, Bitkub, InnovestX Digital Assets และ MT5 ในขอบเขตที่ระบุใน [คู่มือเชื่อม API](skills/thai-investor/references/brokers.md) คำสั่งเริ่มต้นเป็นการจำลองในเครื่อง การส่งจริงต้องเปิดสิทธิ์เฉพาะผู้ให้บริการ กำหนดเพดาน และยืนยันทีละรายการในเบราว์เซอร์
+### API ที่รองรับ
+
+`thai-investor` เชื่อมต่อได้ 5 ช่องทางสำหรับอ่านบัญชีและส่งคำสั่ง Limit
+
+| ผู้ให้บริการหรือแพลตฟอร์ม | สินทรัพย์และขอบเขตคำสั่ง Limit | วิธีเชื่อมต่อ |
+|---|---|---|
+| [Webull Thailand](https://developer.webull.co.th/apis/docs/trade-api/stock/) | หุ้นและ ETF สหรัฐฯ เต็มหุ้น เฉพาะบัญชีเงินสด | Webull CLI v1.1.0 โปรไฟล์ไทย `th/prod` |
+| [Settrade](https://developer.settrade.com/open-api/document/reference/sdkv2/introduction/python/quick-start) | หุ้นไทย (`equity`) และ TFEX (`tfex`) | Settrade Open API ผ่าน `settrade-v2` มี Sandbox |
+| [Bitkub](https://github.com/bitkub/bitkub-official-api-docs/blob/master/rest-v3.md) | `BTC_THB` ซื้อด้วยงบบาท ขายตามจำนวนเหรียญ | REST v4 อ่านยอด และ v3 ส่งคำสั่ง ใช้ API Key และ Secret |
+| [InnovestX Digital Assets](https://api-docs.innovestxonline.com/) | เฉพาะ `BTC_THB` ซื้อและขายตามจำนวนเหรียญ | Digital Assets API ใช้ API Key และ Secret |
+| [MetaTrader 5](https://www.mql5.com/en/docs/python_metatrader5/mt5ordersend_py) | สัญลักษณ์ที่บัญชีโบรกเกอร์รองรับ ระบุจำนวนเป็น lot | Python เชื่อมกับ MT5 ที่ล็อกอินบน Windows 64 บิต รองรับบัญชี Demo |
+
+เริ่มด้วยโหมด `paper` เพื่อจำลองในเครื่องโดยไม่ต้องใช้ API Key หากต้องการเชื่อมบัญชี ดู [วิธีตั้งค่าและข้อจำกัดของแต่ละ API](skills/thai-investor/references/brokers.md)
+
+ก่อนส่งคำสั่งจริง ต้องเปิดสิทธิ์เฉพาะผู้ให้บริการ กำหนดเพดาน และยืนยันทีละรายการในเบราว์เซอร์
 
 **สถานะ 0.1.0-beta.1** ทดสอบด้วยข้อมูลสมมติ ยังไม่ได้ยืนยันการส่งจริงกับบัญชีโบรกเกอร์ [ขอบเขตการทดสอบ](TESTING.md) · [ข้อมูลที่เก็บในเครื่อง](SECURITY.md)
 
